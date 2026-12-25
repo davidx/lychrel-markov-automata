@@ -13,6 +13,7 @@ Zero external libraries are required: every C++ solver compiles with standard `g
 
 ```text
 .
+├── LICENSE                         # MIT open-source license
 ├── Makefile                        # Portable macOS (arm64/x86_64) & Linux (x86_64/aarch64) build + verification targets
 ├── README.md                       # Master package guide & reproduction runbook
 ├── SHA256SUMS.txt                  # Deterministic SHA-256 manifest for archival & blockchain timestamping
@@ -29,17 +30,17 @@ Zero external libraries are required: every C++ solver compiles with standard `g
 ├── scripts/
 │   └── run_cloud_sweeps.sh         # Turnkey Linux/macOS cloud CPU launcher
 └── src/
-│   ├── outer_shell.cpp             # Exact 1-bit outer-shell graph G_k(b) analyzer (Det(b) & Traps = 0 up to 34.4B states)
-│   ├── dual_automaton_prover.cpp   # Decoupled width-independent OuterAutomaton + CenterAutomaton solver
-│   ├── factored_stage3.cpp         # Theorem 3.7 Half-A x Half-B factored complementary-wire prover (recovers Base 20)
-│   ├── base10_factored_sweep.cpp   # Canonical-ovf-grouped 192-thread factored Base-10 {0,9} prover (p1 <= 16, p2 <= 32)
-│   ├── stage3_flat128.cpp          # 128-bit flat-hash unfactored cross-check prover
-│   ├── p2_family_sweep.cpp         # Zero-alloc O(1)-per-layer & O(1)-seam Period-2 solver on b = 24t + 2 <= 100,000
-│   ├── fermat_bases_test.cpp       # Fermat-base (2^n + 1) prover; rediscovers Seal's 80-digit Base-17 gadget
-│   ├── base10_p8_p9_sweep.cpp      # Base-10 {0,9} unfactored prover (--shard, --sig-file)
-│   ├── single_wire_prover.cpp      # Single-wire X(k) = P0 * w0^k * S0 Markov-automaton prover (p <= 16)
-│   ├── period2_wire_prover.cpp     # Base-10 Myhill-Nerode outer prover for d=1 & d=3 bi-wire tiles (p <= 15)
-│   ├── gadget_prover.cpp           # General symbolic affine periodic-block prover
+    ├── outer_shell.cpp             # Exact 1-bit outer-shell graph G_k(b) analyzer (Det(b) & Traps = 0 up to 34.4B states)
+    ├── dual_automaton_prover.cpp   # Decoupled width-independent OuterAutomaton + CenterAutomaton solver
+    ├── factored_stage3.cpp         # Theorem 3.7 Half-A x Half-B factored complementary-wire prover (recovers Base 20)
+    ├── base10_factored_sweep.cpp   # Canonical-ovf-grouped 192-thread factored Base-10 {0,9} prover (p1 <= 16, p2 <= 32)
+    ├── stage3_flat128.cpp          # 128-bit flat-hash unfactored cross-check prover
+    ├── p2_family_sweep.cpp         # Zero-alloc O(1)-per-layer & O(1)-seam Period-2 solver on b = 24t + 2 <= 100,000
+    ├── fermat_bases_test.cpp       # Fermat-base (2^n + 1) prover; rediscovers Seal's 80-digit Base-17 gadget
+    ├── base10_p8_p9_sweep.cpp      # Base-10 {0,9} unfactored prover (--shard, --sig-file)
+    ├── single_wire_prover.cpp      # Single-wire X(k) = P0 * w0^k * S0 Markov-automaton prover (p <= 16)
+    ├── period2_wire_prover.cpp     # Base-10 Myhill-Nerode outer prover for d=1 & d=3 bi-wire tiles (p <= 15)
+    ├── gadget_prover.cpp           # General symbolic affine periodic-block prover
     └── symbolic_hunter.cpp         # Trajectory periodic-core skeleton hunter
 ```
 
