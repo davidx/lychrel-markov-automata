@@ -1,0 +1,25 @@
+============================================================================================================
+  Base-10 Autonomous Bi-Wire & Tile-Wire Outer-Shell Prover (All widths m in [1, inf), p <= 15)
+============================================================================================================
+[Autonomous d=1 Bi-Wires | p= 2] CanonOvfSigs=  2 | Exhausted(all m<inf)=  2 | Hits=0 | Open=0 | 11.7 ms
+[Autonomous d=1 Bi-Wires | p= 4] CanonOvfSigs=  5 | Exhausted(all m<inf)=  5 | Hits=0 | Open=0 | 9.1 ms
+[Autonomous d=1 Bi-Wires | p= 6] CanonOvfSigs= 13 | Exhausted(all m<inf)= 13 | Hits=0 | Open=0 | 8.3 ms
+[Autonomous d=1 Bi-Wires | p= 8] CanonOvfSigs= 35 | Exhausted(all m<inf)= 35 | Hits=0 | Open=0 | 982.3 ms
+[Autonomous d=1 Bi-Wires | p=10] CanonOvfSigs=107 | Exhausted(all m<inf)=107 | Hits=0 | Open=0 | 10.4 ms
+[Autonomous d=1 Bi-Wires | p=12] CanonOvfSigs=351 | Exhausted(all m<inf)=351 | Hits=0 | Open=0 | 1511.6 ms
+[Autonomous d=1 Bi-Wires | p=14] CanonOvfSigs=1181 | Exhausted(all m<inf)=1181 | Hits=0 | Open=0 | 1111.4 ms
+[Autonomous d=3 Tile-Wires | p= 2] ActiveOvfSigs= 1 (TileWalks=   6) | Exhausted= 1 | Hits=0 | Open=0 | 10.2 ms
+[Autonomous d=3 Tile-Wires | p= 3] ActiveOvfSigs= 1 (TileWalks=   6) | Exhausted= 1 | Hits=0 | Open=0 | 9.6 ms
+[Autonomous d=3 Tile-Wires | p= 4] ActiveOvfSigs= 3 (TileWalks=  36) | Exhausted= 3 | Hits=0 | Open=0 | 9.5 ms
+[Autonomous d=3 Tile-Wires | p= 5] ActiveOvfSigs= 1 (TileWalks=   6) | Exhausted= 1 | Hits=0 | Open=0 | 9.2 ms
+[Autonomous d=3 Tile-Wires | p= 6] ActiveOvfSigs=12 (TileWalks= 486) | Exhausted=12 | Hits=0 | Open=0 | 9.8 ms
+[Autonomous d=3 Tile-Wires | p= 7] ActiveOvfSigs= 5 (TileWalks=  30) | Exhausted= 5 | Hits=0 | Open=0 | 10.3 ms
+[Autonomous d=3 Tile-Wires | p= 8] ActiveOvfSigs=19 (TileWalks= 294) | Exhausted=19 | Hits=0 | Open=0 | 13.4 ms
+[Autonomous d=3 Tile-Wires | p= 9] ActiveOvfSigs=24 (TileWalks= 216) | Exhausted=24 | Hits=0 | Open=0 | 23.4 ms
+[Autonomous d=3 Tile-Wires | p=10] ActiveOvfSigs=56 (TileWalks= 582) | Exhausted=56 | Hits=0 | Open=0 | 29.5 ms
+[Autonomous d=3 Tile-Wires | p=11] ActiveOvfSigs=39 (TileWalks= 348) | Exhausted=39 | Hits=0 | Open=0 | 47.1 ms
+[Autonomous d=3 Tile-Wires | p=12] ActiveOvfSigs=269 (TileWalks=8592) | Exhausted=269 | Hits=0 | Open=0 | 5066.0 ms
+[Autonomous d=3 Tile-Wires | p=13] ActiveOvfSigs=150 (TileWalks= 984) | Exhausted=150 | Hits=0 | Open=0 | 179.7 ms
+[Autonomous d=3 Tile-Wires | p=14] ActiveOvfSigs=669 (TileWalks=7290) | Exhausted=669 | Hits=0 | Open=0 | 10741.6 ms
+[Autonomous d=3 Tile-Wires | p=15] ActiveOvfSigs=700 (TileWalks=7020) | Exhausted=700 | Hits=0 | Open=0 | 735.3 ms
+Total d=3 sweep time (p=2..15): 16915.4 ms

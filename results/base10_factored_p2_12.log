@@ -1,0 +1,16 @@
+====================================================================================================================
+  Canonical-ovf-Grouped Factored Base-10 {0, 9} Prover (p1 = 2..12, threads = 192, half_max = 15000000, center_max = 25000000)
+====================================================================================================================
+Base 10 | p1 =  2 | CanonSigs =         7 | mod9 =         3 | outer_inf =        4 | center_inf =    0 (outer_hits=0) | full_hits = 0 | open = 0 | 308.8 ms
+Base 10 | p1 =  3 | CanonSigs =        20 | mod9 =         0 | outer_inf =       20 | center_inf =    0 (outer_hits=0) | full_hits = 0 | open = 0 | 412.7 ms
+Base 10 | p1 =  4 | CanonSigs =        64 | mod9 =        39 | outer_inf =       25 | center_inf =    0 (outer_hits=0) | full_hits = 0 | open = 0 | 471.7 ms
+Base 10 | p1 =  5 | CanonSigs =       200 | mod9 =         0 | outer_inf =      200 | center_inf =    0 (outer_hits=0) | full_hits = 0 | open = 0 | 1585.8 ms
+Base 10 | p1 =  6 | CanonSigs =       686 | mod9 =       590 | outer_inf =       96 | center_inf =    0 (outer_hits=0) | full_hits = 0 | open = 0 | 621.2 ms
+Base 10 | p1 =  7 | CanonSigs =      2324 | mod9 =         0 | outer_inf =     2324 | center_inf =    0 (outer_hits=0) | full_hits = 0 | open = 0 | 5665.1 ms
+Base 10 | p1 =  8 | CanonSigs =      8194 | mod9 =      5439 | outer_inf =     2755 | center_inf =    0 (outer_hits=0) | full_hits = 0 | open = 0 | 23096.7 ms
+Base 10 | p1 =  9 | CanonSigs =     29084 | mod9 =         0 | outer_inf =    29084 | center_inf =    0 (outer_hits=0) | full_hits = 0 | open = 0 | 4868.0 ms
+Base 10 | p1 = 10 | CanonSigs =    104860 | mod9 =     69771 | outer_inf =    35089 | center_inf =    0 (outer_hits=0) | full_hits = 0 | open = 0 | 5089.8 ms
+  [OUTER HIT -> CENTER DEAD] p1=11 m=29 | P0=97015530449012432265567569999 | S0=00007566556123530994303551079 | cR={1,0,1,0,0,1,1,0,0,1,1} ovf={1,1,1,0,0,0,1,0,0,0,0}
+Base 10 | p1 = 11 | CanonSigs =    381116 | mod9 =         0 | outer_inf =   381115 | center_inf =    1 (outer_hits=1) | full_hits = 0 | open = 0 | 68586.7 ms
+  [OUTER HIT -> CENTER DEAD] p1=12 m=53 | P0=52334698860159409329297978925334065840148338339706650 | S0=94670704273384104956132353087079293390385107880633325 | cR={1,0,0,1,0,1,0,1,1,0,1,0} ovf={1,0,0,0,1,0,0,0,1,0,0,0}
+Base 10 | p1 = 12 | CanonSigs =   1398148 | mod9 =   1242470 | outer_inf =   155677 | center_inf =    1 (outer_hits=1) | full_hits = 0 | open = 0 | 30087.1 ms

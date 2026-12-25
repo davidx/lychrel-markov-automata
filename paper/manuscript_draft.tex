@@ -1,0 +1,917 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage[no-math]{fontspec}
+\fi
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,graphicx}
+\usepackage{enumitem}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\geometry{margin=0.9in}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\ovf}{\mathrm{ovf}}
+\newcommand{\Det}{\mathrm{Det}}
+\newcommand{\len}{\mathrm{len}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+
+\title[Width-Independent Markov Automata for Lychrel Gadgets]{Width-Independent Markov Automata for Lychrel Gadgets: New Non-Power-of-2 Lychrel Bases, Rigidity Laws, and Base-10 Obstruction Bounds}
+
+\author{David E. Andersen}
+\date{December 2026}
+
+\subjclass[2020]{Primary 11A63; Secondary 11Y55, 68Q45, 37P99}
+\keywords{Lychrel numbers, reverse-and-add map, 196 problem, palindromes, finite-state automata, carry propagation, rigidity}
+
+\begin{document}
+
+\begin{abstract}
+A positive integer $n$ is a \emph{Lychrel number} in positional base $b \ge 2$ if its forward orbit under the reverse-and-add map $T_b(x) = x + \rev_b(x)$ never contains a base-$b$ palindrome. Since Harborth's 1973 proof for all powers of two ($b = 2^n$), Seal's 1996 sporadic constructions in bases $b \in \{11, 17, 20, 26\}$, and recent late-2026 constructions in bases $\{6, 9, 13, 50, 98, 146\}$, Base~10 (the 196 problem) has remained open, and no general theory has explained either the scarcity of sporadic Lychrel bases or why standard symbolic templates fail in Base~10.
+
+We reformulate periodic Lychrel gadget existence as finite-state reachability in \emph{width-independent outside-in Markov automata}, deciding existence simultaneously across all outer shell widths $m \in [1, \infty)$ and all center widths $\ell_0 \in [1, \infty)$. Using this framework, we establish five main results:
+\begin{enumerate}[leftmargin=1.4em,nosep,topsep=1.5pt]
+  \item \emph{Outer-Shell Determinism and Zero-Trap Law:} In the unconstrained $k$-digit outer-shell graph $G_k(b)$, the carry-independent fraction is identically $\Det(G_k(b)) = \frac{b^2-1}{2b^2}$ for all $b \ge 2$ and $k \ge 2$ (with sharp $k=1$ values $1$ at $b=2$ and $1/2$ for $b \ge 3$), and exact $1$-bit streaming backward reachability finds zero universal outer traps across $b = 2, \dots, 16$ (surpassing $9.37 \times 10^{10}$ states across maximal widths, including all $9 \times 10^9$ states of $G_5(10)$ in Base~10 and $3.44 \times 10^{10}$ states of $G_{18}(2)$ in Base~2).
+  \item \emph{Carry Conservation, Modulo-$(b-1)$ Lifting, and Prefix--Suffix Factorization:} Preserving $\{0, b-1\}$ carry-conducting wires forces $c_C^{(t)} = 1 - c_R^{(t)}$, decoupling outer and center automata, guaranteeing outer non-palindromicity for all $b \ge 3$, and lifting every $\bmod\,(b-1)$ outer solution to a center solution via $C_t \equiv 1 - 2P_t \allowbreak\pmod{b-1}$. Moreover, at every peeling depth $u$, the reachable set of \texttt{OuterAutomaton} factors as an exact Cartesian product $\mathcal{R}_u = \mathcal{A}_u \times \mathcal{B}_u$, reducing seam detection from $O(|\mathcal{A}| \cdot |\mathcal{B}|)$ to $O(|\mathcal{A}| + |\mathcal{B}|)$ hash joins.
+  \item \emph{Twenty-Five Post-1996 Non-Power-of-2 Lychrel Bases and Unique Base-20 Recovery:} Exhaustive factored search in Base~20 recovers an explicit $211$-digit certificate for David Seal's 1996 $> 200$-digit Base-20 Lychrel gadget ($p_1 = p_2 = 8, m = 91, \ell_0 = 27$) and proves it unique across all $11{,}495$ canonical $\{0, 19\}$ signatures for $2 \le p_1 \le 8$ ($0$ solutions for $p_1 \le 7$). Combining general dual-automaton search with an $O(1)$-per-layer Period-2 reduction and $O(1)$ center-seam congruence solver across all $4{,}167$ bases $b = 24t + 2 \le 100{,}000$, we obtain machine-verified inductive proofs in $25$ post-1996 non-power-of-2 bases: $b \in \{50, 98, 146\}$ (independently established in October~2026) and $22$ newly proved bases ($77$, $1010$, $1106$, $1538$, $1634$, $2234$, $2786$, $2906$, $3074$, $3170$, $4154$, $4346$, $4466$, $4706$, $6962$, $11954$, $14690$, $15746$, $22874$, $30866$, $47450$, $56762$), reaching outer shell widths up to $m = 2{,}521$ ($5{,}088$-digit seed in Base~4466) and center widths up to $\ell_0 = 1{,}125$ (Base~56762).
+  \item \emph{Lower-Triangular Monodromy and Carry-Template Rigidity:} For every period $p_1 \ge 1$, width $m \ge 1$, and non-zero overflow pattern $\ovf$, the homogeneous outer-shell operator has strictly lower-triangular monodromy with trivial kernel over $\Q$, uniquely parameterizing every digit as an affine function of $b$; exact rational verification across all $34$ two-wire certificates yields $\Q$-nullity $0$, pinning $b \in \Q$ uniquely and explaining why infinite Lychrel base families must grow either $p(b)$ or $m(b)$.
+  \item \emph{Universal Period-2 Wire Collapse and Unconditional Base-10 Obstruction Bounds:} Modulo $b + 1$, every 2-digit periodic wire tile in any base $b \ge 2$ collapses permanently to a single-digit repunit within two steps of the first length overflow ($\forall p \ge 1$). In Base~10, across all $m, \ell_0 \in [1, \infty)$, we rule out complementary single-digit wires through outer period $p_1 = 16$ ($p_2 \le 32$, all $366{,}276{,}479$ canonical signatures, zero open cases), discover and center-refute the only two valid Base-10 $\{0, 9\}$ outer shells in $p_1 \le 15$ ($p_1 = 11, m = 29$ and $p_1 = 12, m = 53$), rule out autonomous single-digit wires ($5{,}495$ signatures) and arbitrary-center bi-wires ($1{,}694$ signatures) through $p = 15$, 2-digit wire tiles for all $p < \infty$, and all $25{,}896$ closed 3-digit wire-tile walks ($1{,}949$ active signatures) through $p = 15$, while linking the $m = 53$ $\{0, 9\}$ shell directly to a $36$-step $m = 17$ autonomous near-miss.
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+% ==============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ==============================================================================
+
+\subsection{The Reverse-and-Add Map and the 196 Problem}
+
+Fix an integer radix $b \ge 2$. Every positive integer $n \in \Z_{\ge 1}$ has a unique canonical base-$b$ expansion
+\[
+  n = (d_0 d_1 \dots d_{L-1})_b = \sum_{i=0}^{L-1} d_i b^{L-1-i},
+  \qquad d_0 \in \{1, \dots, b-1\}, \quad d_i \in \{0, \dots, b-1\},
+\]
+with base-$b$ length $\len_b(n) := L$. Its digit reversal is $\rev_L(n) := \sum_{i=0}^{L-1} d_i b^i$, and the \emph{reverse-and-add operator} is defined by
+\[
+  T_b(n) := n + \rev_{\len_b(n)}(n).
+\]
+Because $n + \rev_L(n) < 2 b^L \le b^{L+1}$, the length growth at each step satisfies $\ovf(n) := \len_b(T_b(n)) - \len_b(n) \in \{0, 1\}$. An integer $n$ is a base-$b$ \emph{palindrome} if $n = \rev_{\len_b(n)}(n)$, and a \emph{Lychrel number} (terminology introduced by Van~Landingham~\cite{VanLandingham}) if $T_b^t(n)$ is never a base-$b$ palindrome for any $t \ge 0$.
+
+The question of whether every positive integer eventually produces a palindrome under $T_{10}$ was first posed in print by D.~H.~Lehmer in 1938~\cite{Lehmer1938} and popularized by Trigg~\cite{Trigg1967} and Gruenberger~\cite{Gruenberger1984}. In Base~10, $196$ is the smallest candidate failing to terminate (OEIS~\texttt{A023108}~\cite{OEIS_A023108}; smallest candidates across bases are cataloged in OEIS~\texttt{A060382}~\cite{OEIS_A060382}). Large-scale forward iterations by Walker~\cite{Walker1990} (reaching $10^6$ digits in $2{,}415{,}836$ steps), Van~Landingham~\cite{VanLandingham}, and Dolbeau~\cite{Dolbeau2015} (surpassing $10^9$ decimal digits after $> 2.4 \times 10^9$ iterations) have yielded no palindrome, yet no base-10 integer has ever been proved Lychrel.
+
+\subsection{Previously Proven Lychrel Bases}
+
+In sharp contrast to Base~10, counterexamples to the reverse-and-add palindrome conjecture have long been known in binary and its powers. Early constructions in Base~2 were established by Sprague~\cite{Sprague1963}, Duncan~\cite{Duncan1965} (exhibiting a period-4 non-palindromic binary cycle), and Brousseau~\cite{Brousseau1969}, and Harborth~\cite{Harborth1973} proved that Lychrel numbers exist in \emph{every} power-of-2 base $b = 2^n$ ($n \ge 1$) via a uniform periodic template whose period grows linearly as $p = 2n + 2$.
+
+For non-power-of-2 bases, progress remained virtually frozen for thirty years after January~1996, when David Seal~\cite{Seal1996} posted explicit periodic constructions proving Lychrel numbers exist in $b = 11$ ($58$ digits, $p = 6$), $b = 17$ ($80$ digits, $p = 6$), and $b = 26$ ($22$ digits, $p = 4$), together with an untranscribed $> 200$-digit construction in Base~20 and a single-wire construction in Base~4 ($p = 6$). In late~2026, a rapid wave of independent computational and formal investigations substantially expanded both the non-power-of-2 catalog and Base-10 obstruction bounds:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item In October~2026, \texttt{mizopl} et~al.~\cite{Mizopl2026} introduced a modular carry-wire seam-surgery framework that machine-verified Lychrel numbers in the composite bases $b \in \{50, 98, 146\}$.
+  \item Also in October~2026, Kusayama~\cite{Kusayama2026} developed a finite-state self-similar cycle search yielding an infinite Base-9 Lychrel family, an explicit recovery of Seal's Base-20 construction, and an exhaustion of Base-10 $2$-run templates through $p \le 23$, while \texttt{taco-jpg} et~al.~\cite{TacoJpg2026} reported concurrent constructions including Base~13 and Base~20.
+  \item In December~2026, Hughes~\cite{Hughes2026Base6} established two infinite families of Base-6 Lychrel numbers at $p = 12, \Delta = 3$ (note parenthetically that our multi-base \texttt{dual\_automaton\_prover.cpp} sweep restricted to $\Delta \le 2$), and in a companion work~\cite{Hughes2026Base10} obtained Lean-4 formalized carry-transducer no-go theorems for Base-10 multi-run templates across $1 \le p \le 15$, which Theorem~\ref{thm:b10} complements and extends on $\{0, 9\}$ bi-wires through $p_1 = 16$ ($p_2 \le 32$).
+\end{itemize}
+
+\subsection{Inductive Lychrel Gadgets and Why Width-Unbounded Automata Are Needed}
+
+Every known proof that a specific integer is Lychrel works by embedding a seed inside an infinite parameterized family closed under $T_b^p$.
+
+\begin{definition}[Inductive Lychrel Gadget]
+\label{def:gadget}
+A \emph{period-$p$ Lychrel gadget of growth $\Delta \ge 1$} in base $b$ is a family $\{X(k)\}_{k \ge k_0}$ of base-$b$ strings (with $\len_b(X(k))$ strictly affine-increasing in $k$) such that for all integers $k \ge k_0$:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+  \item $T_b^t(X(k))$ is non-palindromic for every $0 \le t < p$; and
+  \item $T_b^p(X(k)) = X(k + \Delta)$.
+\end{enumerate}
+\end{definition}
+
+By induction on $q \ge 0$, $T_b^{qp + t}(X(k_0)) = T_b^t(X(k_0 + q\Delta))$ is never a palindrome for any $q \ge 0$ and $0 \le t < p$; hence $X(k_0)$ is a proven Lychrel number in base $b$.
+
+For a fixed-width block $W \in \{0, \dots, b-1\}^d$ (allowing leading zeros), $\rev_d(W)$ reverses all $d$ digits and $W^k$ denotes $k$-fold concatenation. Two architectural limitations explain why prior computational searches stalled:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Large boundary widths escape bounded search:} Direct enumeration or fixed-width SAT/SMT solvers scale exponentially in outer shell width $m = |P_0| = |S_0|$ and center width $\ell_0 = |C_0|$. As we show in Section~\ref{sec:newbases}, sporadic period-4 gadgets routinely require $m > 1{,}000$ and $\ell_0 > 900$ (reaching $m = 2{,}521$ and a $5{,}088$-digit seed in Base~4466, and $\ell_0 = 1{,}125$ in Base~56762), completely invisible to fixed-width search.
+  \item \emph{Bounded search cannot prove width-unbounded non-existence:} Ruling out templates up to $m \le 20$ leaves open whether a gadget lurks at $m = 21$ or $m = 2{,}500$.
+\end{itemize}
+
+Our core methodological contribution replaces fixed-width search by \emph{width-independent outside-in Markov automata}. Stripping symmetric digit layers $(u, L-1-u)$ from the outside inward reduces boundary closure to finite-state reachability independent of $m$ and $\ell_0$. Consequently:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+  \item When a gadget exists at arbitrary depth (even $m = 2{,}521$ or $\ell_0 = 1{,}125$), BFS discovers it directly without guessing $m$ or $\ell_0$.
+  \item When the finite state graph exhausts with no valid seam closure (and no depth cap triggered), it constitutes a rigorous proof that \emph{no gadget exists for any finite width $m, \ell_0 \in [1, \infty)$}.
+\end{enumerate}
+
+\subsection{Summary of Main Results}
+
+Section~\ref{sec:outer} analyzes the unconstrained outer-shell graph $G_k(b)$, proves Theorem~\ref{thm:det} (exact determinism fraction), and documents zero universal traps across $b = 2, \dots, 16$ (up to $3.44 \times 10^{10}$ states in $G_{18}(2)$ and $9 \times 10^9$ states in $G_5(10)$). Section~\ref{sec:dual} develops the theory of complementary-wire gadgets, proves Theorem~\ref{thm:mod} and Corollaries~\ref{cor:nonpal}--\ref{cor:mod9}, establishes soundness and completeness of \texttt{OuterAutomaton} and \texttt{CenterAutomaton} (Proposition~\ref{prop:soundness}), and proves the Prefix--Suffix Factorization Theorem (Theorem~\ref{thm:factor}). Section~\ref{sec:newbases} recovers David Seal's untranscribed 1996 $> 200$-digit Base-20 Lychrel gadget, derives the $O(1)$-per-layer Period-2 outer and center solvers along $b = 24t + 2$, reports our catalog of newly proved non-power-of-2 Lychrel bases, and proves the Lower-Triangular Monodromy and Rigidity Theorem (Theorem~\ref{thm:rigid}). Section~\ref{sec:multiwire} establishes the Myhill-Nerode equivalence for autonomous and multi-digit wire tiles and proves the Universal Period-2 Wire Collapse Theorem (Theorem~\ref{thm:p2collapse}). Section~\ref{sec:b10} proves our unconditional Base-10 obstruction bounds across $d = 1, 2, 3$ wires (Theorem~\ref{thm:b10}), including the complete $p_1 \le 16$ ($p_2 \le 32$, $366{,}276{,}479$ signatures) complementary-wire sweep and $p \le 15$ autonomous sweeps, exhibits and refutes the $p_1 = 11, m = 29$ and $p_1 = 12, m = 53$ Base-10 outer shells, and connects the $m = 53$ shell to the $36$-step $m = 17$ Base-10 near-miss. Section~\ref{sec:open} discusses open theoretical frontiers, and Appendix~\ref{app:verify} documents the zero-dependency formal verification protocol and explicit digit certificates.
+
+% ==============================================================================
+\section{The Unconstrained Outer-Shell Automaton \texorpdfstring{$G_k(b)$}{G\_k(b)}}
+\label{sec:outer}
+% ==============================================================================
+
+\subsection{Definition of the Outer-Shell Graph}
+
+Fix $b \ge 2$ and shell width $k \ge 1$. For any integer $n$ with $\len_b(n) \ge 2k + 1$, decompose its base-$b$ expansion as $n = A \cdot M \cdot B$, where $A \in [b^{k-1}, b^k - 1]$ comprises the leftmost $k$ digits (with $d_0 \ge 1$) and $B \in [0, b^k - 1]$ comprises the rightmost $k$ digits. Define the vertex set
+\[
+  V_k(b) := [b^{k-1}, b^k - 1] \times [0, b^k - 1],
+  \qquad |V_k(b)| = (b - 1) b^{2k - 1},
+\]
+and the palindromic outer-shell subset $\mathcal{P}_k(b) := \{(A, \rev_k(A)) : A \in [b^{k-1}, b^k - 1]\}$.
+
+Under one reverse-and-add step $n' = T_b(n) = n + \rev(n)$, the rightmost $k$ digits update deterministically as
+\[
+  B' = (B + \rev_k(A)) \bmod b^k,
+\]
+whereas the leftmost $k$ digits receive an unknown single-bit carry $c_{\mathrm{mid}} \in \{0, 1\}$ out of $M + \rev(M) + c_{\mathrm{low}}$ (since the sum of two equal-length numbers plus a carry of at most $1$ produces carry at most $1$). Putting $S(c) := A + \rev_k(B) + c$, the leftmost $k$ digits of $n'$ equal
+\[
+  A'(c) = \begin{cases}
+    S(c) & \text{if } S(c) < b^k, \\
+    \lfloor S(c) / b \rfloor & \text{if } S(c) \ge b^k.
+  \end{cases}
+\]
+This defines a directed graph $G_k(b) = (V_k(b), E_k(b))$ with out-degree $1$ or $2$ at every vertex, where $(A, B) \to (A'(c), B')$ for $c \in \{0, 1\}$.
+
+\subsection{Exact Determinism Identity}
+
+A vertex $(A, B) \in V_k(b)$ is \emph{deterministic} if $A'(0) = A'(1)$, i.e., the next outer $k$-digit shell is completely insensitive to the interior carry bit $c_{\mathrm{mid}}$.
+
+\begin{theorem}[Outer-Shell Determinism Identity]
+\label{thm:det}
+Let $\Det(G_k(b))$ denote the fraction of deterministic vertices in $G_k(b)$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item For every base $b \ge 2$ and every shell width $k \ge 2$,
+  \[
+    \Det(G_k(b)) = \frac{b^2 - 1}{2 b^2}.
+  \]
+  \item At the boundary $k = 1$, $\Det(G_1(2)) = 1$ and $\Det(G_1(b)) = \frac{1}{2}$ for all $b \ge 3$; in particular, the hypothesis $k \ge 2$ in (1) is sharp.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $S_0 := A + \rev_k(B)$, so $S_1 = S_0 + 1$. We consider three regimes for $S_0$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item If $S_0 < b^k - 1$, then both $S_0, S_1 < b^k$, so $A'(0) = S_0 \neq S_0 + 1 = A'(1)$.
+  \item If $S_0 = b^k - 1$, then $A'(0) = b^k - 1$ whereas $S_1 = b^k$ yields $A'(1) = b^{k-1}$. Equality $b^k - 1 = b^{k-1}$ holds if and only if $k = 1$ and $b = 2$.
+  \item If $S_0 \ge b^k$, then both $S_0, S_1 \ge b^k$, so $A'(0) = \lfloor S_0 / b \rfloor$ and $A'(1) = \lfloor (S_0 + 1) / b \rfloor$. These agree if and only if $S_0 \not\equiv b - 1 \pmod b$.
+\end{itemize}
+
+\emph{Case $k = 1$.} Here $A \in \{1, \dots, b-1\}$ and $\rev_1(B) = B \in \{0, \dots, b-1\}$, so $S_0 \le 2b - 2 < 2b - 1$. Thus every pair with $S_0 \ge b$ automatically satisfies $S_0 \not\equiv b - 1 \pmod b$. The number of pairs with $A + B \ge b$ is $\sum_{A=1}^{b-1} A = \frac{b(b-1)}{2}$. For $b \ge 3$, dividing by $|V_1(b)| = b(b-1)$ yields $\Det(G_1(b)) = \frac{1}{2}$. For $b = 2$, the pair $(A, B) = (1, 0)$ satisfies $S_0 = 1 = b - 1$ and is also deterministic, giving $\Det(G_1(2)) = 2/2 = 1$.
+
+\emph{Case $k \ge 2$.} Since $b^k - 1 > b^{k-1}$, a state is deterministic if and only if $S_0 \ge b^k$ and $S_0 \not\equiv b - 1 \pmod b$. Write
+\[
+  A = b Q_A + u_A, \qquad \rev_k(B) = b Q_R + u_R,
+\]
+where $Q_A \in [b^{k-2}, b^{k-1} - 1]$, $Q_R \in [0, b^{k-1} - 1]$, and $u_A, u_R \in [0, b-1]$ vary independently and uniformly over $V_k(b)$ because $k \ge 2$ decouples the leading digit of $A$ from its units digit $u_A$. Note that $S_0 = b(Q_A + Q_R) + (u_A + u_R)$, and $S_0 \not\equiv b - 1 \pmod b$ holds if and only if $u_A + u_R \neq b - 1$:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+  \item \emph{Subcase $u_A + u_R < b - 1$:} This holds for $\binom{b}{2} = \frac{b(b-1)}{2}$ ordered pairs $(u_A, u_R)$. No carry enters the $b$-column, so $S_0 \ge b^k \iff Q_A + Q_R \ge b^{k-1}$, giving exactly $Q_A$ valid choices of $Q_R \in [b^{k-1} - Q_A, b^{k-1} - 1]$ for each $Q_A$.
+  \item \emph{Subcase $u_A + u_R > b - 1$:} This holds for $\binom{b}{2} = \frac{b(b-1)}{2}$ ordered pairs $(u_A, u_R)$. A carry of $+1$ enters the $b$-column, so $S_0 \ge b^k \iff Q_A + Q_R \ge b^{k-1} - 1$, giving exactly $Q_A + 1$ valid choices of $Q_R \in [b^{k-1} - 1 - Q_A, b^{k-1} - 1]$ for each $Q_A$.
+\end{enumerate}
+Summing both subcases over all $Q_A \in [b^{k-2}, b^{k-1} - 1]$ gives
+\[
+  \frac{b(b-1)}{2} \sum_{Q_A = b^{k-2}}^{b^{k-1} - 1} (2 Q_A + 1)
+  = \frac{b(b-1)}{2} \Bigl((b^{k-1})^2 - (b^{k-2})^2\Bigr)
+  = \frac{b(b-1)}{2}\, b^{2k-4} (b^2 - 1)
+\]
+deterministic vertices. Dividing by $|V_k(b)| = (b - 1) b^{2k - 1}$ yields $\Det(G_k(b)) = \frac{b^2 - 1}{2 b^2}$.
+\end{proof}
+
+\subsection{Absence of Universal Outer-Shell Traps}
+
+A \emph{universal outer-shell trap} in $G_k(b)$ is a non-empty subset $U \subseteq V_k(b) \setminus \mathcal{P}_k(b)$ closed under \emph{both} $c_{\mathrm{mid}} = 0$ and $c_{\mathrm{mid}} = 1$. Any integer whose outer $k$ digits entered $U$ would be provably Lychrel regardless of its interior digits. Equivalently, $U$ is the complement of the backward-reachable set from $\mathcal{P}_k(b)$ under existential carry choices $c_{\mathrm{mid}} \in \{0, 1\}$.
+
+Using an exact reverse compressed-sparse-row BFS (\texttt{src/outer\_shell.cpp}, switching to a $1$-bit-per-state streaming fixed-point relaxation above $1.5 \times 10^8$ states), we computed the exact backward-reachable set across all bases $b = 2, \dots, 16$. Table~\ref{tab:outer_shell} summarizes representative maximal widths.
+
+\begin{table}[ht]
+\centering
+\caption{Exact backward reachability in $G_k(b)$ (\texttt{src/outer\_shell.cpp}). Every tested $(b, k)$ yields $\text{Traps} = 0$ and exact agreement with Theorem~\ref{thm:det}, totaling over $9.37 \times 10^{10}$ states across the six maximal configurations shown.}
+\label{tab:outer_shell}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Base $b$ & Max $k$ & $|V_k(b)|$ & Exact $\Det(G_k(b))$ & Traps & Max Dist.\ to $\mathcal{P}_k$ \\
+\midrule
+2 & 18 & $34{,}359{,}738{,}368$ & $3/8 = 37.50\%$ & 0 & 43 \\
+3 & 11 & $20{,}920{,}706{,}406$ & $4/9 = 44.44\%$ & 0 & 37 \\
+6 & 6 & $1{,}813{,}985{,}280$ & $35/72 = 48.61\%$ & 0 & 27 \\
+\textbf{10} & \textbf{5} & $\mathbf{9{,}000{,}000{,}000}$ & $\mathbf{99/200 = 49.50\%}$ & \textbf{0} & \textbf{28} \\
+11 & 5 & $23{,}579{,}476{,}910$ & $60/121 = 49.59\%$ & 0 & 32 \\
+16 & 4 & $4{,}026{,}531{,}840$ & $255/512 = 49.80\%$ & 0 & 30 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Necessity of Carry-Locking Interiors]
+Even in Base~2 (where $10110_2 = 22$ is Lychrel, verified up to $k = 18$ across $3.44 \times 10^{10}$ states) and Base~16, $G_k(b)$ contains zero universal traps at all tested $k$: an adversarial interior carry sequence can always steer any outer shell into $\mathcal{P}_k(b)$ in at most $43$ steps ($28$ steps across all $9 \times 10^9$ states of $G_5(10)$). Consequently, no Lychrel proof can operate purely on outer boundary digits; the interior must deterministically lock $c_{\mathrm{mid}}$.
+\end{remark}
+
+% ==============================================================================
+\section{Complementary-Wire Gadgets and Dual Markov Automata}
+\label{sec:dual}
+% ==============================================================================
+
+\subsection{The Complementary-Wire Ansatz and One-Step Reduction}
+
+To lock interior carries over arbitrarily large widths, classical Lychrel proofs employ two complementary repeating ``carry wires'' flanking a central core:
+\begin{equation}
+\label{eq:seal_ansatz}
+  X_0(k) = P_0 \cdot w_L^k \cdot C_0 \cdot w_R^k \cdot S_0,
+  \qquad |P_0| = |S_0| = m \ge 1, \quad |C_0| = \ell_0 \ge 1, \quad \{w_L, w_R\} = \{0, b - 1\}.
+\end{equation}
+
+\begin{lemma}[One-Step Reduction of Complementary Single-Digit Wires]
+\label{lem:reduction}
+Let $X_0(k) = P_0 \cdot a^k \cdot C_0 \cdot d^k \cdot S_0$ be a single-digit bi-wire family in base $b \ge 2$.
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+  \item If $a + d = b - 1$ with $a \in \{1, \dots, b-2\}$, then $T_b(X_0(k))$ immediately has wire digits in $\{0, b-1\}$.
+  \item If $a = d = 0$, then no period-$p$ gadget with positive growth $\Delta \ge 1$ exists unless $T_b$ produces non-zero digits inside the wire (destroying $(0,0)$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) In $X_0(k) + \rev(X_0(k))$, both wire segments align as $(a + d)^k = (b - 1)^k$ prior to carry propagation. Incoming carry $0$ leaves $(b-1)^k$ with outgoing carry $0$; incoming carry $1$ transforms $(b-1)^k$ into $0^k$ with outgoing carry $1$. Thus every complementary wire pair $(a, b - 1 - a)$ reduces to $\{0, b-1\}$ in a single iteration.
+(2) If $a = d = 0$, the wire segments sum to $0^k$ and absorb any incoming carry $c \in \{0, 1\}$ in their rightmost digit (turning $0^k$ into $0^{k-1} c$); any positive length overflow injects leading digit $1$ on the left and shifts non-zero boundary digits into the wire zone, preventing uniform growth of $0^k$ without an intermediate non-zero phase.
+\end{proof}
+
+Hence the $\{0, b-1\}$ ansatz~\eqref{eq:seal_ansatz} captures all carry-conducting single-digit bi-wire gadgets.
+
+\subsection{Carry Conservation, Exact Decoupling, and Modulo-\texorpdfstring{$(b-1)$}{(b-1)} Laws}
+
+For any gadget $X_t(k) = P_t \cdot (w_L^{(t)})^k \cdot C_t \cdot (w_R^{(t)})^k \cdot S_t$ preserving $\{w_L^{(t)}, w_R^{(t)}\} = \{0, b-1\}$ at every step $t \ge 0$, let $c_R^{(t)} \in \{0, 1\}$ denote the carry emitted by the right outer sum $S_t + \rev_m(P_t)$ into the right wire, $c_C^{(t)} \in \{0, 1\}$ denote the carry emitted by $C_t + \rev(C_t) + c_R^{(t)}$ into the left wire, and $\ovf_t \in \{0, 1\}$ denote the length overflow of $P_t + \rev_m(S_t) + c_C^{(t)}$.
+
+\begin{theorem}[Carry Conservation, Decoupling, and Modulo-$(b-1)$ Laws]
+\label{thm:mod}
+Suppose $\{X_t(k)\}$ preserves $\{w_L^{(t)}, w_R^{(t)}\} = \{0, b-1\}$ across $t = 0, \dots, p-1$, with outer shell period $p_1 \mid p$ and $\Delta_1 := \sum_{t=0}^{p_1-1} \ovf_t \ge 1$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \emph{Carry Conservation:} $c_C^{(t)} = 1 - c_R^{(t)}$ for every $t$, and the next wire pair is $w_L^{(t+1)} = c_R^{(t)}(b-1)$, $w_R^{(t+1)} = (1 - c_R^{(t)})(b-1)$.
+  \item \emph{Exact Decoupling:} Once the binary period-$p_1$ signature $(c_R^{(t)}, \ovf_t)_{t=0}^{p_1-1}$ is fixed, the boundary equations on $(P_t, S_t)_{t=0}^{p_1-1}$ are completely independent of $(C_t)$ and $\ell_0$, and the center equations on $(C_t)_{t=0}^{p_2-1}$ (where the minimal even-overflow center period is $p_2 = p_1$ if $\Delta_1$ is even and $p_2 = 2p_1$ if $\Delta_1$ is odd) are completely independent of $(P_t, S_t)$ and $m$.
+  \item \emph{Universal $\bmod\,(b-1)$ Invariants:} Viewing $P_t, S_t, C_t$ as base-$b$ integers,
+  \begin{equation}
+  \label{eq:mod_invariants}
+    P_t - S_t \equiv 1 \pmod{b-1}, \qquad
+    P_{t+1} \equiv 2 P_t - c_R^{(t)} \pmod{b-1}, \qquad
+    C_{t+1} \equiv 2 C_t + 2 c_R^{(t)} - 1 \pmod{b-1}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Before carries, both wire blocks in $X_t(k) + \rev(X_t(k))$ equal $(w_L^{(t)} + w_R^{(t)})^k = (b-1)^k$. Incoming carry $c_R^{(t)}$ turns the right wire into $0^k$ iff $c_R^{(t)} = 1$ (else $(b-1)^k$) and propagates unchanged into $C_t + \rev(C_t)$. Similarly, $c_C^{(t)}$ turns the left wire into $0^k$ iff $c_C^{(t)} = 1$ (else $(b-1)^k$) and propagates into $P_t + \rev_m(S_t)$. Thus $\{w_L^{(t+1)}, w_R^{(t+1)}\} = \{0, b-1\} \iff c_C^{(t)} \neq c_R^{(t)} \iff c_C^{(t)} = 1 - c_R^{(t)}$, yielding $w_L^{(t+1)} = c_R^{(t)}(b-1)$ and $w_R^{(t+1)} = (1 - c_R^{(t)})(b-1)$.
+
+(2) Substituting $c_C^{(t)} = 1 - c_R^{(t)}$ gives the exact outer-shell system on $(P_t, S_t)_{t=0}^{p_1-1}$:
+\begin{align}
+  S_{t+1} &= S_t + \rev_m(P_t) - c_R^{(t)} b^m, \label{eq:outer_S}\\
+  b^{\ovf_t} P_{t+1} + \ovf_t \cdot c_R^{(t)}(b-1) &= P_t + \rev_m(S_t) + (1 - c_R^{(t)}), \label{eq:outer_P}
+\end{align}
+where in~\eqref{eq:outer_P} an overflow ($\ovf_t = 1$) shifts the bottom digit of $P_t + \rev_m(S_t) + (1 - c_R^{(t)})$ into the left wire, forcing it to match $w_L^{(t+1)} = c_R^{(t)}(b-1)$. Meanwhile, each $\ovf_t = 1$ lengthens the left wire by $+1$ relative to the right wire, so reversing $X_{t+1}$ shifts the left wire digit $c_R^{(t)}(b-1)$ into the leftmost position of the center zone:
+\begin{equation}
+\label{eq:center_step}
+  C_{t+1} = \ovf_t \cdot c_R^{(t)}(b-1) b^{\ell_t} + \bigl(C_t + \rev_{\ell_t}(C_t) + c_R^{(t)} - (1 - c_R^{(t)}) b^{\ell_t}\bigr),
+\end{equation}
+with $\ell_{t+1} = \ell_t + \ovf_t$. To return to equal wire growth $X_{p_2}(k) = X_0(k + \Delta)$, $C_{p_2}$ must satisfy $C_{p_2} = (w_L^{(0)})^\Delta \cdot C_0 \cdot (w_R^{(0)})^\Delta$, requiring total overflow $\sum_{t=0}^{p_2-1} \ovf_t = 2\Delta$ to be even, whence $p_2 = p_1$ if $\Delta_1$ is even and $p_2 = 2p_1$ if $\Delta_1$ is odd. Neither system references the other's digits or width.
+
+(3) Since $b \equiv 1 \pmod{b-1}$, reversal preserves residues: $\rev(Z) \equiv Z \pmod{b-1}$, and $c_R^{(t)}(b-1) \equiv 0 \pmod{b-1}$. Reducing~\eqref{eq:outer_S} and~\eqref{eq:outer_P} modulo $b-1$ gives
+\[
+  S_{t+1} \equiv S_t + P_t - c_R^{(t)}, \qquad P_{t+1} \equiv P_t + S_t + 1 - c_R^{(t)} \pmod{b-1}.
+\]
+Subtracting immediately yields $P_{t+1} - S_{t+1} \equiv 1 \pmod{b-1}$ for all $t \ge 0$, and by $p_1$-periodicity $P_t - S_t \equiv 1 \pmod{b-1}$ for all $t$. Substituting $S_t \equiv P_t - 1$ into the $P$-congruence gives $P_{t+1} \equiv 2 P_t - c_R^{(t)} \pmod{b-1}$. Likewise, reducing~\eqref{eq:center_step} modulo $b-1$ gives $C_{t+1} \equiv 2 C_t + c_R^{(t)} - (1 - c_R^{(t)}) = 2 C_t + 2 c_R^{(t)} - 1 \pmod{b-1}$.
+\end{proof}
+
+Theorem~\ref{thm:mod} yields three immediate structural consequences that both sharpen our theoretical understanding and accelerate our provers by orders of magnitude.
+
+\begin{corollary}[Automatic Outer Non-Palindromicity for $b \ge 3$]
+\label{cor:nonpal}
+For every base $b \ge 3$, every solution $(P_t, S_t)_{t=0}^{p_1-1}$ of~\eqref{eq:outer_S}--\eqref{eq:outer_P} automatically satisfies $P_t \neq \rev_m(S_t)$ for all $t = 0, \dots, p_1 - 1$.
+\end{corollary}
+
+\begin{proof}
+If $P_t = \rev_m(S_t)$, then $P_t \equiv \rev_m(S_t) \equiv S_t \pmod{b-1}$, giving $P_t - S_t \equiv 0 \pmod{b-1}$, contradicting $P_t - S_t \equiv 1 \pmod{b-1}$ whenever $b - 1 \ge 2$.
+\end{proof}
+
+\begin{corollary}[Outer-to-Center Modulo-$(b-1)$ Lifting]
+\label{cor:lift}
+Whenever a sequence $(P_t)_{t=0}^{p_1-1}$ satisfies $P_{t+1} \equiv 2P_t - c_R^{(t)} \pmod{b-1}$, the sequence $C_t' := (1 - 2 P_t) \bmod (b-1)$ automatically satisfies $C_{t+1}' \equiv 2 C_t' + 2 c_R^{(t)} - 1 \pmod{b-1}$ with period dividing $p_1$ (and hence every multiple $p = r p_1$). Thus the $\bmod\,(b-1)$ obstruction is purely an outer-shell filter valid for all center period multiplicities $r \ge 1$.
+\end{corollary}
+
+\begin{proof}
+Direct substitution gives
+\[
+  2 C_t' + 2 c_R^{(t)} - 1 \equiv 2(1 - 2 P_t) + 2 c_R^{(t)} - 1 = 1 - 2(2 P_t - c_R^{(t)}) \equiv 1 - 2 P_{t+1} \equiv C_{t+1}' \pmod{b-1}. \qedhere
+\]
+\end{proof}
+
+\begin{corollary}[Period-2 Base Obstruction and Base-10 Modulo-9 Parity Law]
+\label{cor:mod9}
+\leavevmode
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+  \item At outer period $p_1 = 2$ with alternating carries $c_R = (0, 1)$ (or $(1, 0)$), closure requires $3 P_0 \equiv 1$ or $2 \pmod{b-1}$, which has no solution whenever $b \equiv 1 \pmod 3$ (in particular Base~10, for all $m, \ell_0 \in [1, \infty)$).
+  \item In Base~10 ($b - 1 = 9$), iterating $P_{t+1} \equiv 2 P_t - c_R^{(t)} \pmod 9$ yields $(2^{p_1} - 1) P_0 \equiv K(c_R) \pmod 9$. Because $\mathrm{ord}_9(2) = 6$:
+  \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+    \item For odd $p_1$: $\gcd(2^{p_1} - 1, 9) = 1$, so zero signatures are eliminated $\bmod\,9$.
+    \item For $p_1 \equiv 2, 4 \pmod 6$: $\gcd(2^{p_1} - 1, 9) = 3$, eliminating $\approx \frac{2}{3}$ of all canonical signatures.
+    \item For $p_1 \equiv 0 \pmod 6$: $\gcd(2^{p_1} - 1, 9) = 9$, eliminating $\approx \frac{8}{9}$ ($88.9\%$ at $p_1 = 12$) of all canonical signatures.
+  \end{itemize}
+\end{enumerate}
+\end{corollary}
+
+\subsection{Width-Independent \texttt{OuterAutomaton} and \texttt{CenterAutomaton}}
+
+We now formalize the outside-in Markov automata deciding~\eqref{eq:outer_S}--\eqref{eq:outer_P} across all $m \in [1, \infty)$ and~\eqref{eq:center_step} across all $\ell_0 \in [1, \infty)$.
+
+\paragraph{\texttt{OuterAutomaton}.}
+At symmetric layer depth $u = 0, 1, \dots, \lfloor m/2 \rfloor - 1$, peel simultaneously the $u$-th digit from the left ($P_{\mathrm{hi}}[t] := P_t[u]$, $S_{\mathrm{hi}}[t] := S_t[u]$) and the $u$-th digit from the right ($P_{\mathrm{lo}}[t] := P_t[m - 1 - u]$, $S_{\mathrm{lo}}[t] := S_t[m - 1 - u]$) across all $t = 0, \dots, p_1 - 1$. The boundary information crossing inward from layer $u - 1$ to layer $u$ is captured losslessly by the finite state
+\[
+  \Sigma_{\mathrm{out}} = \bigl(c_{S,\mathrm{lo}},\, c_{S,\mathrm{hi}},\, c_{P,\mathrm{lo}},\, c_{P,\mathrm{hi}},\, \mathrm{lhs}_{P,\mathrm{lo}},\, \mathrm{rem}_{\mathrm{msb}}\bigr),
+\]
+where:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item $c_{S,\mathrm{lo}}, c_{S,\mathrm{hi}}, c_{P,\mathrm{lo}}, c_{P,\mathrm{hi}} \in \{0, 1\}^{p_1}$ are the four carry bitmasks entering from the right (LSB) or required exiting to the left (MSB) of~\eqref{eq:outer_S} and~\eqref{eq:outer_P}, initialized to $c_{S,\mathrm{lo}} = 0$, $c_{S,\mathrm{hi}} = c_R$, $c_{P,\mathrm{lo}} = \mathbf{1} - c_R$, $c_{P,\mathrm{hi}} = 0$;
+  \item for each step $t$ with $\ovf_t = 1$, $\mathrm{lhs}_{P,\mathrm{lo}}[t] \in \{0, \dots, b-1\}$ records the shifted LSB target of~\eqref{eq:outer_P} (initialized to $c_R^{(t)}(b-1)$, updated to $P_{\mathrm{lo}}[t+1]$), and $\mathrm{rem}_{\mathrm{msb}}[t] \in \{-1, 0, \dots, b-1\}$ records $P_{\mathrm{hi}}[t] + S_{\mathrm{lo}}[t] - b \cdot c_{P,\mathrm{top}}[t]$ from the preceding MSB column so that the next layer satisfies $P_{\mathrm{hi}}[t+1] = \mathrm{rem}_{\mathrm{msb}}[t] + c_{P,\mathrm{top}}'[t] \in \{\mathrm{rem}_{\mathrm{msb}}[t], \mathrm{rem}_{\mathrm{msb}}[t] + 1\}$;
+  \item for $b \ge 3$, Corollary~\ref{cor:nonpal} eliminates the $p_1$-bit non-palindromicity mask without loss (saving up to $2^{p_1}\times$ states).
+\end{itemize}
+At every reached state $\Sigma_{\mathrm{out}}$ of depth $u$, we test both even closure ($m = 2u$: $c_{S,\mathrm{lo}} = c_{S,\mathrm{hi}}$, $c_{P,\mathrm{lo}}[t] = c_{P,\mathrm{hi}}[t]$ when $\ovf_t = 0$, and $\mathrm{rem}_{\mathrm{msb}}[t] + c_{P,\mathrm{lo}}[t] = \mathrm{lhs}_{P,\mathrm{lo}}[t]$ when $\ovf_t = 1$) and odd closure ($m = 2u + 1$: solving for a single middle column $(P_{\mathrm{mid}}[t], S_{\mathrm{mid}}[t])$).
+
+\paragraph{\texttt{CenterAutomaton}.}
+In~\eqref{eq:center_step}, $C_0 + \rev_{\ell_0}(C_0)$ depends on $C_0$ solely through its symmetric pair sums $\sigma_{0,u} := C_0[u] + C_0[\ell_0 - 1 - u] \in [0, 2b - 2]$. Peeling layer $u$ from both ends of $C_0, \dots, C_{p_2}$ yields the finite Markov state
+\[
+  \Sigma_{\mathrm{ctr}} = \bigl(c_{\mathrm{lo}} \in \{0,1\}^{p_2},\; c_{\mathrm{hi}} \in \{0,1\}^{p_2},\; \mathrm{pend} \in \{0,\dots,b-1\}^{2\Delta},\; \mathrm{sig\_hist} \in \{0,\dots,2b-2\}^\Delta\bigr),
+\]
+where $\mathrm{pend}$ buffers the $2\Delta$ wire digits prepended at $\ovf_t = 1$ steps and $\mathrm{sig\_hist}$ stores the sliding window of the last $\Delta$ pair sums $\sigma_{0, u-\Delta}, \dots, \sigma_{0, u-1}$ required for matching $C_{p_2} = (w_L^{(0)})^\Delta \cdot C_0 \cdot (w_R^{(0)})^\Delta$. Notice a striking critical branching property: at each step $t$ of~\eqref{eq:center_step}, given $\sigma_t \in [0, 2b-2]$ and required outgoing carry $c_{\mathrm{hi}}[t]$, the digit $L_t = \sigma_t + c_{\mathrm{hi}}'[t] - b \cdot c_{\mathrm{hi}}[t]$ lies in $[0, b-1]$ for both choices $c_{\mathrm{hi}}'[t] \in \{0, 1\}$ on $(b-1)$ values of $\sigma_t$, for a unique choice on the boundary $\sigma_t = b - 1$, and for $0$ choices on the remaining $(b-1)$ values. Under uniform digit pairs $(d_1, d_2) \in \{0, \dots, b - 1\}^2$, the triangular distribution of $\sigma = d_1 + d_2$ places mass $\frac{b-1}{2b}$ on the $2$-choice regime, $\frac{1}{b}$ on the $1$-choice boundary $\sigma = b - 1$, and $\frac{b-1}{2b}$ on the $0$-choice regime, giving \emph{critical mean carry branching}
+\[
+  2 \cdot \frac{b - 1}{2 b} + 1 \cdot \frac{1}{b} = 1
+\]
+(and $\frac{2(b-1) + 1}{2b - 1} = 1$ under uniform $\sigma \in [0, 2b - 2]$), independent of $b$. Because the branching factor sits exactly at criticality ($1.0$), BFS explores arbitrarily deep centers (such as $\ell_0 = 1{,}125$ in Base~56762) without exponential blowup.
+
+\begin{proposition}[Soundness and Width-Unbounded Completeness]
+\label{prop:soundness}
+Fix a base $b \ge 3$ and a canonical period-$p_1$ signature $(c_R, \ovf)$ with $\Delta_1 = \sum \ovf_t \ge 1$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item Every hit reconstructed by \texttt{OuterAutomaton} (resp.\ \texttt{CenterAutomaton}) is checked directly against~\eqref{eq:outer_S}--\eqref{eq:outer_P} (resp.~\eqref{eq:center_step}), so false positives are impossible.
+  \item If \texttt{OuterAutomaton} exhausts its reachable state graph with zero seam hits (without hitting an arena or depth cap), then \emph{no} solution of~\eqref{eq:outer_S}--\eqref{eq:outer_P} exists for any width $m \in [1, \infty)$---and hence no complementary-wire gadget with outer signature $(c_R, \ovf)$ exists for any center width $\ell_0 \in [1, \infty)$ or any full period $p = r p_1$ ($r \ge 1$).
+  \item If \texttt{CenterAutomaton} exhausts its reachable state graph with zero even/odd seam hits across all $u \ge 0$ (without hitting an arena cap) for every cyclic rotation of $(c_R, \ovf)$ at period $p_2$, then no center $C_0$ of any width $\ell_0 \in [1, \infty)$ closes at period $p_2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Every valid width-$m$ outer solution $(P_t, S_t)_{t=0}^{p_1-1}$ projects layer-by-layer ($u = 0, \dots, \lfloor m/2 \rfloor$) onto a valid path in \texttt{OuterAutomaton} ending at a state $\Sigma_{\mathrm{out}}$ admitting an even ($m = 2u$) or odd ($m = 2u + 1$) seam match. Because both seam conditions depend solely on $\Sigma_{\mathrm{out}}$ (by Corollary~\ref{cor:nonpal}, non-palindromicity is automatic for $b \ge 3$), BFS with visited-state deduplication visits $\Sigma_{\mathrm{out}}$ at some depth $u' \le u$ and tests both seams upon insertion. Hence exhaustive termination with no hit rules out all $m \in [1, \infty)$ simultaneously. The identical argument applies to \texttt{CenterAutomaton} for $u \ge \Delta$ (with deduplication deferred until $u + 1 \ge \Delta$ so initial wire boundary checks at $u < \Delta$ remain exact, and seam checks executed at every node $u \ge 0$ including $\ell_0 = 1$).
+\end{proof}
+
+\begin{theorem}[Exact Prefix--Suffix Factorization of \texttt{OuterAutomaton}]
+\label{thm:factor}
+Partition $\Sigma_{\mathrm{out}} = (\Sigma_A, \Sigma_B)$ into its prefix/LSB half-state $\Sigma_A := (c_{S,\mathrm{lo}},\, c_{P,\mathrm{hi}}|_{\ovf_t=0},\, \mathrm{rem}_{\mathrm{msb}}|_{\ovf_t=1})$ (initialized at $u = 0$ to $\Sigma_A^{(0)} = (0, 0, \mathbf{0})$, independent of $c_R$) and its suffix/MSB half-state $\Sigma_B := (c_{S,\mathrm{hi}},\, c_{P,\mathrm{lo}},\, \mathrm{lhs}_{P,\mathrm{lo}}|_{\ovf_t=1})$ (initialized to $\Sigma_B^{(0)} = (c_R, \mathbf{1} - c_R, c_R(b-1))$). For every peeling depth $u \ge 0$, the exact depth-$u$ reachable state set $\mathcal{R}_u$ of \texttt{OuterAutomaton} factors as the Cartesian product
+\[
+  \mathcal{R}_u = \mathcal{A}_u \times \mathcal{B}_u,
+\]
+where $\mathcal{A}_u$ evolves under $(P_{\mathrm{hi}}, S_{\mathrm{lo}})$ alone and $\mathcal{B}_u$ evolves under $(P_{\mathrm{lo}}, S_{\mathrm{hi}})$ alone. In particular:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+  \item \emph{Finite-Depth Extinction:} If $\mathcal{A}_U = \emptyset$ at some depth $U \ge 1$ (a property depending only on $(b, p_1, \ovf)$ and independent of $c_R$), then $\mathcal{R}_u = \emptyset$ for all $u \ge U$, so $\mathcal{B}_u$ never requires expansion beyond depth $U - 1$.
+  \item \emph{Linear-Size Seam Hash Joins:} Across any state sets $\mathcal{A} \times \mathcal{B}$, even-seam compatibility fixes $\Sigma_A$ uniquely as a function of $\Sigma_B$, and odd-seam compatibility generates at most $O(b^2 2^{p_1})$ target $\Sigma_B$ keys per $\Sigma_A \in \mathcal{A}$, reducing seam detection from $O(|\mathcal{A}| \cdot |\mathcal{B}|)$ time and memory to $O(|\mathcal{A}| + |\mathcal{B}|)$ (\texttt{src/factored\_stage3.cpp}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+At layer $r \in \{0, \dots, u - 1\}$, inspect the four boundary columns of~\eqref{eq:outer_S}--\eqref{eq:outer_P}: the LSB column of~\eqref{eq:outer_S} ($S_t[m-1-r] + P_t[r] + c_{S,\mathrm{lo}}^{(t)}$) and the MSB column of~\eqref{eq:outer_P} ($P_t[r] + S_t[m-1-r] + c_{P,\mathrm{hi}}^{(t)}$ or $\mathrm{rem}_{\mathrm{msb}}[t]$) reference exclusively $(P_{\mathrm{hi}}, S_{\mathrm{lo}})$ and $\Sigma_A$, whereas the MSB column of~\eqref{eq:outer_S} ($S_t[r] + P_t[m-1-r] + c_{S,\mathrm{hi}}'^{(t)}$) and the LSB column of~\eqref{eq:outer_P} ($P_t[m-1-r] + S_t[r] + c_{P,\mathrm{lo}}^{(t)}$) reference exclusively $(P_{\mathrm{lo}}, S_{\mathrm{hi}})$ and $\Sigma_B$. Because no pre-seam transition couples the two variable groups, induction on $u$ gives $\mathcal{R}_u = \mathcal{A}_u \times \mathcal{B}_u$ starting from $\mathcal{R}_0 = \{\Sigma_A^{(0)}\} \times \{\Sigma_B^{(0)}\}$. Claims (1) and (2) follow immediately from the even- and odd-seam equations on $(\Sigma_A, \Sigma_B)$.
+\end{proof}
+
+% ==============================================================================
+\section{New Non-Power-of-2 Lychrel Bases and Carry-Template Rigidity}
+\label{sec:newbases}
+% ==============================================================================
+
+\subsection{Recovery of Seal's Untranscribed 1996 Base-20 Lychrel Gadget}
+\label{sec:base20}
+
+Before turning to the $b = 24t + 2$ progression, we resolve a classical archival gap in Seal's 1996 sporadic catalog. In January~1996, David Seal~\cite{Seal1996} reported sporadic Lychrel constructions in bases $\{11, 17, 20, 26\}$; while Kevin Brown's MathPages archive (\texttt{kmath004}) preserved explicit seeds for bases $11, 17, 26$, Seal's $> 200$-digit Base-20 seed was omitted from that archive for length (with independent explicit recoveries also reported in October~2026~\cite{Kusayama2026,TacoJpg2026}).
+
+Running our factored complementary-wire prover (\texttt{src/factored\_stage3.cpp --base 20}) exhaustively across all $11{,}495$ canonical $\{0, 19\}$ signatures for $2 \le p_1 \le 8$ proves that \emph{zero} full complementary-wire gadgets exist in Base~20 for $p_1 \le 7$ ($3{,}301$ signatures, $\mathrm{open} = 0$) and isolates a \emph{unique} winning signature at $p_1 = p_2 = 8$:
+\[
+  c_R = (0, 1, 0, 1,\; 1, 0, 1, 0), \qquad \ovf = (1, 0, 0, 0,\; 1, 0, 0, 0) \qquad (\Delta_1 = 2,\; \Delta = 1).
+\]
+Its structure reveals why Base~20 requires $> 200$ digits: at half-period $p_1 = 4$, $c_R = (0, 1, 0, 1)$ and $\ovf = (1, 0, 0, 0)$ already admit a short $m = 5$ outer shell $P_0 = (11,18,1,15,0)_{20}$, $S_0 = (19,14,2,18,10)_{20}$, but \texttt{CenterAutomaton} exhausts empty in $114$ states. Concatenating two $4$-step blocks with \emph{phase-inverted carries} $(0,1,0,1) \mapsto (1,0,1,0)$ removes the center obstruction ($\ell_0 = 27$, or $\ell_0 = 26$ after one step $T_{20}$), while forcing the outer shell to expand from $m = 5$ to $m = 91$ (retaining the exact $5$-digit outer prefix $(11,18,1,15,0)_{20}$ and $4$-digit suffix $(14,2,18,10)_{20}$). This yields the explicit $211$-digit certificate recovered and proved unique across all $11{,}495$ canonical $\{0,19\}$ signatures for $2 \le p_1 \le 8$ ($0$ solutions for $p_1 \le 7$), recorded in Appendix~\ref{app:verify} and machine-verified in \texttt{verify\_certificates.py}.
+
+\subsection{\texorpdfstring{$O(1)$}{O(1)}-Per-Layer Period-2 Reduction Along \texorpdfstring{$b = 24t + 2$}{b = 24t + 2}}
+
+Consider outer period $p_1 = 2$, $c_R = (0, 1)$, $\ovf = (0, 1)$ (so $p_2 = 4$, $\Delta = 1$), the signature underlying Seal's Base-26 gadget. By Corollary~\ref{cor:mod9}, $3 \nmid (b - 1)$ is necessary, which holds identically along $b = 24t + 2$ ($b - 1 \equiv 1 \pmod 3$). In this frame, equations~\eqref{eq:outer_S}--\eqref{eq:outer_P} simplify dramatically:
+\[
+  S_1 = S_0 + \rev_m(P_0) < b^m, \qquad
+  P_1 = P_0 + \rev_m(S_0) + 1 < b^m, \qquad
+  S_0 + b^m = S_1 + \rev_m(P_1),
+\]
+whence $\rev_m(P_0) + \rev_m(P_1) = b^m$. Since $P_0[0] = 1$ (forced by $\ovf_1 = 1$), digitwise addition yields
+\begin{equation}
+\label{eq:p2_complement}
+  P_0[0] = 1, \qquad P_1[0] = b - 1, \qquad P_0[i] + P_1[i] = b - 1 \quad (1 \le i \le m - 1).
+\end{equation}
+
+\begin{proposition}[$O(1)$-Branching Period-2 Outer and Center Solvers]
+\label{prop:o1}
+For $p_1 = 2$, $c_R = (0, 1)$, $\ovf = (0, 1)$ in any base $b \ge 2$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item Every transition of \texttt{OuterAutomaton} is computed in $O(1)$ integer operations \emph{completely independent of $b$} (zero loops of length $b$).
+  \item Every transition of \texttt{CenterAutomaton} at depth $u \ge 1$ and every even/odd seam check at depth $u \ge 0$ is computed in $O(1)$ integer operations independent of $b$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) At layer $u$, $P_0[u]$ takes at most $2$ values ($\{1\}$ at $u = 0$, else $\{\mathrm{rem}_{P1}, \mathrm{rem}_{P1} + 1\}$), fixing $P_1[u]$ via~\eqref{eq:p2_complement}. Guessing $c'_{P0,\mathrm{hi}} \in \{0, 1\}$ uniquely determines $S_0[m-1-u]$ from the MSB of $P_1 = P_0 + \rev(S_0) + 1$, which deterministically fixes $S_1[m-1-u]$ and $c'_{S0,\mathrm{lo}}$. On the opposite side of layer $u$, the three equations coupling $(P_0[m-1-u], S_0[u], S_1[u])$ (using $P_1[m-1-u] = b - 1 - P_0[m-1-u]$) are:
+\begin{align*}
+  2 P_0[m-1-u] + S_0[u] &= (b - 1 - c_{P0,\mathrm{lo}}) + b c'_{P0,\mathrm{lo}}, \\
+  S_1[u] &= P_0[m-1-u] + S_0[u] + c'_{S0,\mathrm{hi}} - b c_{S0,\mathrm{hi}}, \\
+  (b - 1 - P_0[m-1-u]) + S_1[u] + c_{P1,\mathrm{lo}} &= \mathrm{lhs}_{P1,\mathrm{lo}} + b c'_{P1,\mathrm{lo}}.
+\end{align*}
+Substituting the second equation into the third \emph{cancels $P_0[m-1-u]$ identically}:
+\[
+  S_0[u] = \mathrm{lhs}_{P1,\mathrm{lo}} + b(c'_{P1,\mathrm{lo}} + c_{S0,\mathrm{hi}}) - (b - 1) - c'_{S0,\mathrm{hi}} - c_{P1,\mathrm{lo}}.
+\]
+Thus guessing $(c'_{S0,\mathrm{hi}}, c'_{P1,\mathrm{lo}}, c'_{P0,\mathrm{lo}}) \in \{0, 1\}^3$ uniquely fixes $S_0[u]$, $P_0[m-1-u]$, and $S_1[u]$ in $O(1)$ arithmetic (\texttt{FastP2Outer} in \texttt{src/p2\_family\_sweep.cpp}).
+
+(2) In \texttt{CenterAutomaton} ($p_2 = 4$, $\Delta = 1$), at $u \ge 1$ each $8$-bit carry choice fixes the $4$-step affine relation $4 \sigma_{0,u} + K = \sigma_{0,u-1}$, determining $\sigma_{0,u}$ uniquely in $O(1)$ without looping over $[0, 2b-2]$. Likewise, at an odd seam $\ell_0 = 2u + 1$ with middle digit $m_v = C_0[u]$, propagating the $1$-to-$3$-digit inner core across $t = 0, 1, 2, 3$ expresses the center digit of $C_4$ as $8 m_v + K'(\mathbf{c}_{\mathrm{int}})$, so closure $C_4[u + 1] = m_v$ yields the exact linear equation
+\[
+  7 m_v = b \cdot A(\mathbf{c}_{\mathrm{int}}) - B(\mathbf{c}_{\mathrm{int}})
+\]
+across at most $4$ (for rotation $\{0, 1, 0, 1\}$) or $16$ (for $\{1, 0, 1, 0\}$) internal carry tuples $\mathbf{c}_{\mathrm{int}}$, reducing odd-seam testing from $O(b \cdot u)$ to $O(1)$ (\texttt{FastP4Center::try\_seam} in \texttt{src/p2\_family\_sweep.cpp}).
+\end{proof}
+
+\subsection{Twenty-Five Post-1996 Non-Power-of-2 Lychrel Bases (\texorpdfstring{$b \le 100{,}000$}{b <= 100,000})}
+
+Combining our general dual-automaton sweep (\texttt{src/dual\_automaton\_prover.cpp}, which uncovered Base~77 at $p_1 = 3, p_2 = 6$) with the $O(1)$-per-layer sweep (\texttt{src/p2\_family\_sweep.cpp}) across all $4{,}167$ bases of the form $b = 24t + 2 \in [2, 100{,}000]$ ($t = 0, \dots, 4{,}166$) yields \textbf{$25$ post-1996 non-power-of-2 Lychrel bases}: $3$ independent October~2026 bases $\{50, 98, 146\}$~\cite{Mizopl2026} and \textbf{$22$ newly proved bases}, alongside independent rediscovery of Harborth's $2^n$ family and all five of Seal's 1996 constructions ($4, 11, 17, 20, 26$). Table~\ref{tab:bases} lists all $35$ machine-verified certificates.
+
+\begin{table}[ht]
+\centering
+\caption{Complete catalog of $35$ independently verified Lychrel gadget certificates (\texttt{verify\_certificates.py} and \texttt{data/certificates\_extended.json}). Bases $\{50, 98, 146\}$ were independently established in October~2026~\cite{Mizopl2026}; Base~20 gives the explicit $211$-digit certificate for Seal's 1996 $> 200$-digit construction proved unique across all $11{,}495$ canonical $\{0,19\}$ signatures for $2 \le p_1 \le 8$ (see also~\cite{Kusayama2026,TacoJpg2026}); the $22$ bases marked \textbf{New} are established here for the first time.}
+\label{tab:bases}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rllrrrrrl@{}}
+\toprule
+Base $b$ & Factorization / Form & $p_1$ & $p$ & $\Delta$ & $m$ & $\ell_0$ & $k=1$ Digits & Provenance \\
+\midrule
+$2^n$ ($n=1\dots 5$) & Power of $2$ & $n{+}1$ & $2n{+}2$ & 1 & 3 & 3 & 11 & Harborth (1973) \\
+4 (1-wire) & $2^2$ (autonomous $w_0=1$) & 6 & 6 & 3 & 11 & --- & 23 & Seal (1996) \\
+11 & Prime & 3 & 6 & 1 & 7 & 42 & 58 & Seal (1996) \\
+17 & $2^4 + 1$ & 6 & 6 & 1 & 29 & 20 & 80 & Seal (1996) \\
+\textbf{20} & $2^2 \cdot 5$ & \textbf{8} & \textbf{8} & \textbf{1} & \textbf{91} & \textbf{27} & \textbf{211} & \textbf{Seal (1996, recovered)} \\
+26 & $2 \cdot 13 = 24(1) + 2$ & 2 & 4 & 1 & 8 & 4 & 22 & Seal (1996) \\
+\midrule
+50 & $2 \cdot 5^2 = 24(2) + 2$ & 2 & 4 & 1 & 37\textsuperscript{\dag} & 8 & 84 & Independent~\cite{Mizopl2026} \\
+\textbf{77} & $\mathbf{7 \cdot 11}$ & \textbf{3} & \textbf{6} & \textbf{1} & \textbf{5} & \textbf{51} & \textbf{63} & \textbf{New} \\
+98 & $2 \cdot 7^2 = 24(4) + 2$ & 2 & 4 & 1 & 37 & 15\textsuperscript{\ddag} & 91 & Independent~\cite{Mizopl2026} \\
+146 & $2 \cdot 73 = 24(6) + 2$ & 2 & 4 & 1 & 80 & 6 & 168 & Independent~\cite{Mizopl2026} \\
+\textbf{1010} & $2 \cdot 5 \cdot 101 = 24(42) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{731} & \textbf{16} & \textbf{1,480} & \textbf{New} \\
+\textbf{1106} & $2 \cdot 7 \cdot 79 = 24(46) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{541} & \textbf{13} & \textbf{1,097} & \textbf{New} \\
+\textbf{1538} & $2 \cdot 769 = 24(64) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{1,004} & \textbf{31} & \textbf{2,041} & \textbf{New} \\
+\textbf{1634} & $2 \cdot 19 \cdot 43 = 24(68) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{123} & \textbf{187} & \textbf{435} & \textbf{New} \\
+\textbf{2234} & $2 \cdot 1117 = 24(93) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{1,583} & \textbf{147} & \textbf{3,315} & \textbf{New} \\
+\textbf{2786} & $2 \cdot 7 \cdot 199 = 24(116) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{631} & \textbf{43} & \textbf{1,307} & \textbf{New} \\
+\textbf{2906} & $2 \cdot 1453 = 24(121) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{1,862} & \textbf{16} & \textbf{3,742} & \textbf{New} \\
+\textbf{3074} & $2 \cdot 29 \cdot 53 = 24(128) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{191} & \textbf{242} & \textbf{626} & \textbf{New} \\
+\textbf{3170} & $2 \cdot 5 \cdot 317 = 24(132) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{687} & \textbf{281} & \textbf{1,657} & \textbf{New} \\
+\textbf{4154} & $2 \cdot 31 \cdot 67 = 24(173) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{2,279} & \textbf{247} & \textbf{4,807} & \textbf{New} \\
+\textbf{4346} & $2 \cdot 41 \cdot 53 = 24(181) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{1,019} & \textbf{61} & \textbf{2,101} & \textbf{New} \\
+\textbf{4466} & $2 \cdot 7 \cdot 11 \cdot 29 = 24(186) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{2,521} & \textbf{44} & \textbf{5,088} & \textbf{New} \\
+\textbf{4706} & $2 \cdot 13 \cdot 181 = 24(196) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{1,208} & \textbf{190} & \textbf{2,608} & \textbf{New} \\
+\textbf{6962} & $2 \cdot 59^2 = 24(290) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{601} & \textbf{405} & \textbf{1,609} & \textbf{New} \\
+\textbf{11954} & $2 \cdot 43 \cdot 139 = 24(498) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{2,067} & \textbf{949} & \textbf{5,085} & \textbf{New} \\
+\textbf{14690} & $2 \cdot 5 \cdot 13 \cdot 113 = 24(612) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{644} & \textbf{363} & \textbf{1,653} & \textbf{New} \\
+\textbf{15746} & $2 \cdot 7873 = 24(656) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{1,784} & \textbf{410} & \textbf{3,980} & \textbf{New} \\
+\textbf{22874} & $2 \cdot 11437 = 24(953) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{151} & \textbf{321} & \textbf{625} & \textbf{New} \\
+\textbf{30866} & $2 \cdot 11 \cdot 23 \cdot 61 = 24(1286) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{831} & \textbf{179} & \textbf{1,843} & \textbf{New} \\
+\textbf{47450} & $2 \cdot 5^2 \cdot 13 \cdot 73 = 24(1977) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{501} & \textbf{895} & \textbf{1,899} & \textbf{New} \\
+\textbf{56762} & $2 \cdot 101 \cdot 281 = 24(2365) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{822} & \textbf{1,125} & \textbf{2,771} & \textbf{New} \\
+\bottomrule
+\multicolumn{9}{@{}l}{\footnotesize \textsuperscript{\dag}In Base~50, \texttt{FastP2Outer} also finds a minimal-width $m = 36$ shell alongside the $m = 37$ certificate stored in \texttt{verify\_certificates.py}.}\\
+\multicolumn{9}{@{}l}{\footnotesize \textsuperscript{\ddag}Our Base-98 seed ($\ell_0 = 15$, $91$ digits) is $1$ digit shorter than that of \texttt{mizopl} et~al.~\cite{Mizopl2026} ($\ell_0 = 16$, $92$ digits).}
+\end{tabular}%
+}
+\end{table}
+
+Across all $4{,}167$ bases $b = 24t + 2 \in [2, 100{,}000]$, $26$ bases ($25$ in $[2, 50{,}000]$ and $b = 56{,}762$ in $[50{,}001, 100{,}000]$) yield complete period-$4$ Lychrel proofs within our $3 \times 10^6$-state arena bounds ($m \le 3{,}000$, $\ell_0 \le 1{,}800$), and an additional $397$ bases ($313$ in $[2, 50{,}000]$ and $84$ in $[50{,}001, 100{,}000]$) admit verified period-$2$ outer shells without a matching period-$4$ center inside the arena cap. Notice how both minimal widths expand across the family: $m(b)$ reaches $2{,}521$ in Base~4466 ($5{,}088$-digit seed), while $\ell_0(b)$ reaches $1{,}125$ in Base~56762 ($2{,}771$-digit seed). We now explain this phenomenon rigorously.
+
+\subsection{Lower-Triangular Monodromy and Fixed-Period Carry-Template Rigidity}
+
+When $b = 50$ and $b = 98$ both produced $m = 37$ shells whose leading digits followed identical linear formulas ($b-1, 2, b-6, 11, b-24, \dots$), a natural hypothesis was that a fixed carry template might yield a closed-form polynomial family proving infinitely many non-power-of-2 bases at once. The following theorem explains why fixed templates instead exhibit rigid isolation.
+
+\begin{theorem}[Lower-Triangular Monodromy and Fixed-Period Carry-Template Rigidity]
+\label{thm:rigid}
+Fix an outer period $p_1 \ge 1$, shell width $m \ge 1$, carry signature $c_R \in \{0, 1\}^{p_1}$, and non-zero overflow vector $\ovf \in \{0, 1\}^{p_1} \setminus \{\mathbf{0}\}$ with $\Delta_1 = \sum_{t=0}^{p_1-1} \ovf_t \ge 1$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \emph{Unconditional Fixed-Base Invertibility:} For every binary assignment $\mathbf{c}$ of internal carries in~\eqref{eq:outer_S}--\eqref{eq:outer_P}, the homogeneous linear operator $\mathcal{L}_{p_1, m, \ovf}$ acting on the $2 p_1 m$ digit unknowns $(P_t[i], S_t[i])$ (at $b = 0$, carries $= 0$) has trivial kernel $\ker(\mathcal{L}_{p_1, m, \ovf}) = \{0\}$ over $\Q$. Consequently, the column-addition equations uniquely express every outer digit as an affine rational function of the radix:
+  \[
+    P_t[i](b) = \alpha_{t,i} b + \beta_{t,i}, \qquad S_t[i](b) = \gamma_{t,i} b + \delta_{t,i}
+    \qquad (\alpha_{t,i}, \beta_{t,i}, \gamma_{t,i}, \delta_{t,i} \in \Q).
+  \]
+  \item \emph{Unique Base Pinning Across Verified Templates:} Treating the radix $b$ itself as a free rational unknown in the full column-by-column carry system of all $34$ two-wire certificates in Table~\ref{tab:bases} (verified via exact sparse $\Q$-RREF for $m \le 100$ and exact $O(m)$ $\Z[b]$ lower-triangular forward substitution plus sparse center $\Q$-RREF for $m > 100$ in \texttt{verify\_theorems.py}), every single template has \emph{$\Q$-nullity $0$} and pins $b \in \Q$ uniquely.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+To prove (1), suppose $(P_t, S_t)_{t=0}^{p_1-1} \in \ker(\mathcal{L}_{p_1, m, \ovf})$, meaning they satisfy the homogeneous parts of~\eqref{eq:outer_S}--\eqref{eq:outer_P} with $b = 0$ and all carries zero. Define the symmetric pair-sum vector $\mathbf{D}_t \in \Q^m$ by $D_t[i] := P_t[i] + S_t[m - 1 - i]$ for $0 \le i \le m - 1$. At each step $t$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item From~\eqref{eq:outer_S}, $S_{t+1}[m - 1 - i] = S_t[m - 1 - i] + P_t[i] = D_t[i]$ for all $0 \le i \le m - 1$.
+  \item If $\ovf_t = 0$,~\eqref{eq:outer_P} gives $P_{t+1}[i] = P_t[i] + S_t[m - 1 - i] = D_t[i]$, whence $D_{t+1}[i] = 2 D_t[i]$, i.e., $\mathbf{D}_{t+1} = 2 I_m \mathbf{D}_t$.
+  \item If $\ovf_t = 1$, the leading digit equation $P_{t+1}[0] = 1$ homogenizes to $P_{t+1}[0] = 0$, the shifted columns give $P_{t+1}[i] = D_t[i - 1]$ for $1 \le i \le m - 1$, and the wire-emission column at $j = 0$ homogenizes to $D_t[m - 1] = 0$. Therefore $D_{t+1}[0] = D_t[0]$ and $D_{t+1}[i] = D_t[i - 1] + D_t[i]$ ($1 \le i \le m - 1$), i.e., $\mathbf{D}_{t+1} = (I_m + N) \mathbf{D}_t$, where $N$ is the strictly lower shift matrix ($N_{i, i-1} = 1$, $0$ elsewhere).
+\end{itemize}
+Hence the $p_1$-step monodromy matrix $A := A_{p_1 - 1} \cdots A_1 A_0$ (with $A_t \in \{2 I_m, I_m + N\}$) is \emph{lower triangular} with all diagonal entries equal to $2^{p_1 - \Delta_1}$. Periodicity requires $(A - I_m)\mathbf{D}_0 = \mathbf{0}$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item If $\Delta_1 < p_1$, every diagonal entry of $A - I_m$ is $2^{p_1 - \Delta_1} - 1 \ge 1$, so $\det(A - I_m) = (2^{p_1 - \Delta_1} - 1)^m \neq 0$, forcing $\mathbf{D}_0 = \mathbf{0}$.
+  \item If $\Delta_1 = p_1$, then $A - I_m = (I_m + N)^{p_1} - I_m = p_1 N + \binom{p_1}{2} N^2 + \dots$, whose $i$-th row ($1 \le i \le m - 1$) inductively forces $D_0[0] = D_0[1] = \dots = D_0[m - 2] = 0$, while the wire constraint $D_0[m - 1] = 0$ at $t = 0$ forces the last entry to vanish.
+\end{itemize}
+In both cases $\mathbf{D}_t = \mathbf{0}$ for all $t$, whence $S_{t+1}[m-1-i] = D_t[i] = 0$ and $P_{t+1}[i] \in \{0, D_t[i], D_t[i-1]\} = \{0\}$ for all $t, i$. Thus $\ker(\mathcal{L}_{p_1, m, \ovf}) = \{0\}$.
+
+For (2), note first that $p_1 \ge 2$ holds for every complementary-wire gadget: at $p_1 = 1$,~\eqref{eq:outer_S} reduces to $S_0 = S_0 + \rev_m(P_0) - c_R^{(0)} b^m$, forcing $\rev_m(P_0) \in \{0, b^m\}$, which is impossible since $1 \le \rev_m(P_0) < b^m$. Thus even when $\Delta_1 = p_1$ consumes one wire-emission equation ($D_0[m - 1] = 0$) to kill $\ker((I_m + N)^{p_1} - I_m)$, at least $\Delta_1 - 1 = p_1 - 1 \ge 1$ overdetermined wire-emission constraint remains to pin $b$. Substituting the unique affine expressions $P_t[i](b), S_t[i](b)$ from (1) into the remaining overdetermined wire-emission equations yields linear constraints $\lambda_t b + \mu_t = 0$; whenever $\lambda_t \neq 0$, the base $b = -\mu_t/\lambda_t \in \Q$ is uniquely determined. Exhaustive verification of all $34$ two-wire templates in \texttt{verify\_theorems.py} (including $m = 2{,}521$ in Base~4466, $\ell_0 = 1{,}125$ in Base~56762, and $p = 8, m = 91$ in Base~20) confirms $\Q$-nullity $0$ and exact recovery of $b$ in every instance.
+\end{proof}
+
+\begin{remark}[Why Infinite Families Must Grow $p(b)$ or $m(b)$]
+Theorem~\ref{thm:rigid} explains the dichotomy between known constructions: Harborth's family $b = 2^n$ keeps $(m, \ell_0) = (3, 3)$ fixed while growing the period $p(b) = 2\log_2 b + 2 \to \infty$; conversely, our $b = 24t + 2$ progression keeps $p = 4$ fixed while the shell width $m(b)$ grows unboundedly as base-dependent carries shift inward. (Exhaustive tests over all $4{,}096$ carry masks at $p_1 = 2, m \le 4$ and all masks at $p_1 = 3, m = 2$ found zero consistent multi-base templates.)
+\end{remark}
+
+% ==============================================================================
+\section{Autonomous and Multi-Digit Wire Gadgets: Myhill-Nerode Theory and Period-2 Collapse}
+\label{sec:multiwire}
+% ==============================================================================
+
+\subsection{Myhill-Nerode Equivalence and One-Tile Carry Damping}
+
+Because complementary $\{0, 9\}$ wires face severe obstructions in Base~10 (Section~\ref{sec:b10}), we generalize to \emph{autonomous} single-wire gadgets $X_0(k) = P_0 \cdot w_0^k \cdot S_0$ (as in Seal's Base-4 construction) and \emph{multi-digit periodic tile bi-wires}
+\[
+  X_0(k) = P_0 \cdot W_L^k \cdot C_0 \cdot W_R^k \cdot S_0,
+  \qquad W_L, W_R \in \{0, \dots, b-1\}^d, \quad |P_0| = |S_0| = m.
+\]
+Here a single-digit autonomous wire $w_0 \in \{1, \dots, b-2\}$ with $2 w_0 \neq b - 1$ evolves under $w_{t+1} = (2 w_t + \mathbf{1}[2 w_t \ge b]) \bmod b$; in Base~10, the non-trivial periodic cycles are $\{3 \leftrightarrow 6\}$ (period $2$) and $\{5 \to 1 \to 2 \to 4 \to 8 \to 7 \to 5\}$ (period $6$).
+
+\begin{remark*}[Equal Outer Shell Widths Without Loss of Generality]
+Assuming $|P_0| = |S_0| = m$ is without loss of generality: if $|P_0| < |S_0|$ (and symmetrically if $|S_0| < |P_0|$), absorbing the outermost $|S_0| - |P_0|$ digits of $W_L^k$ into $P_0$ equalizes outer shell widths while cyclically shifting the $d$-digit tile $W_L$ (and absorbing at most $d - 1$ inner remainder digits into $C_0$, or shifting $k$ by a constant in the single-wire case). Every shifted configuration is covered because our sweeps test all cyclic tile phases across all $m \in [1, \infty)$ and arbitrary inner cores $C_0$.
+\end{remark*}
+
+\begin{proposition}[Lossless Myhill-Nerode Outer State]
+\label{prop:mn}
+Consider any trajectory $X_0 \to X_1 \to \dots \to X_p$ with length-growth vector $\ovf \in \{0, 1\}^p$ ($\Delta = \sum_{t=0}^{p-1} \ovf_t \ge 1$) such that $X_t = L_t \cdot M_t \cdot R_t$ ($|L_t| = |R_t| = m$) satisfies $(L_p, R_p) = (P_0, S_0)$. Then the compatibility of $(P_0, S_0)$ with \emph{any} inner core $M_0$ (and the resulting $p$-step core $M_p$) depends on $(P_0, S_0)$ exclusively through the finite equivalence state
+\[
+  \mathcal{S}(P_0, S_0) = \bigl(c_{\mathrm{lo}} \in \{0, 1\}^p,\; c_{\mathrm{hi}} \in \{0, 1\}^p,\; \mathrm{non\_pal} \in \{0, 1\}^p,\; \mathrm{pend} \in \{0, \dots, b-1\}^\Delta\bigr),
+\]
+where $c_{\mathrm{lo}}[t]$ is the carry exiting $R_t + \rev_m(L_t)$ into $M_t + \rev(M_t)$, $c_{\mathrm{hi}}[t]$ is the carry required from $M_t + \rev(M_t) + c_{\mathrm{lo}}[t]$ into $L_t + \rev_m(R_t)$, $\mathrm{non\_pal}[t] = \mathbf{1}[L_t \neq \rev_m(R_t)]$, and $\mathrm{pend}$ records the $\Delta$ digits shifted from $L_t$ into $M_{t+1}$ at steps with $\ovf_t = 1$.
+\end{proposition}
+
+\begin{proof}
+At each step $t$, the computation of $M_{t+1}$ from $M_t$ receives only the single carry bit $c_{\mathrm{lo}}[t]$ at its right boundary and (when $\ovf_t = 1$) prepends the single digit shifted out of $L_t + \rev_m(R_t) + c_{\mathrm{hi}}[t]$ at its left boundary, while its sole feedback to $(L_t, R_t)$ is the carry bit $c_{\mathrm{hi}}[t]$ exiting its left boundary. Thus two outer shells with identical $\mathcal{S}$ induce identical transitions on every interior core $M_0$.
+\end{proof}
+
+\begin{lemma}[One-Tile Carry Damping]
+\label{lem:damping}
+Identify $d$-digit tiles $W_L, W_R \in \{0, \dots, b-1\}^d$ with base-$B$ digits ($B := b^d$). If $W_L + \rev_d(W_R) \neq B - 1$, then for both incoming carries $c_{\mathrm{in}} \in \{0, 1\}$,
+\[
+  \bigl\lfloor (W_L + \rev_d(W_R) + c_{\mathrm{in}}) / B \bigr\rfloor = \mathbf{1}\bigl[W_L + \rev_d(W_R) \ge B\bigr] =: c_{\mathrm{steady}}.
+\]
+Consequently, any boundary carry perturbation into $W_L^k + \rev_d(W_R)^k$ stabilizes to steady state within at most $1$ tile ($d$ digits) per step, and at most $(p + 1)d$ digits across $p$ steps.
+\end{lemma}
+
+\begin{proof}
+Immediate because $W_L + \rev_d(W_R) \le B - 2 \implies W_L + \rev_d(W_R) + 1 \le B - 1 < B$, while $W_L + \rev_d(W_R) \ge B \implies W_L + \rev_d(W_R) + c_{\mathrm{in}} \in [B, 2B - 1]$.
+\end{proof}
+
+By Lemma~\ref{lem:damping}, for autonomous wires ($W_L + \rev_d(W_R) \neq B - 1$), outer-shell closure into $W_L^k \cdots W_R^k$ is completely independent of the unknown center $C_0$ once $k \ge 2p + 6$: testing closure on $2p + 6$ and $2p + 7$ tile copies is both necessary and sufficient for outer compatibility with \emph{every} center $C_0$ of arbitrary width $\ell_0 \in [1, \infty)$.
+
+\subsection{Universal Period-2 Wire Collapse Theorem}
+
+One might hope that $d = 2$ periodic wire tiles---such as $(09)^k$, $(18)^k$, or $(45)^k$ in Base~10---evade single-digit obstructions. Remarkably, an elementary modular identity eliminates all $d = 2$ wire tiles in \emph{every} base and at \emph{every} period simultaneously.
+
+\begin{theorem}[Universal Period-2 Wire Collapse]
+\label{thm:p2collapse}
+Let $b \ge 2$ be any base and $p \ge 1$ any period. Suppose $X_0(k) = P_0 \cdot W_L^k \cdot C_0 \cdot W_R^k \cdot S_0$ is a periodic Lychrel gadget with $2$-digit wire tiles $W_L, W_R \in \{0, \dots, b-1\}^2$ and positive total growth $\Delta = \sum_{t=0}^{p-1} \ovf_t \ge 1$. Then both $W_L$ and $W_R$ are necessarily single-digit repunits: $W_L = (w_L, w_L)$ and $W_R = (w_R, w_R)$.
+\end{theorem}
+
+\begin{proof}
+Fix $k \ge 2p + 4$. By Lemma~\ref{lem:damping}, whenever a step is autonomous, boundary carry perturbations penetrate at most $1$ tile per step (at most $t \le p$ tiles after $t$ steps), so the bulk $2$-digit tiles $(X_t, Y_t) \in [0, b^2 - 1]^2$ at fixed tile-offset $p + 2$ from each outer shell evolve purely by bulk steady-state addition (and by $p$-periodicity, depend only on $t \bmod p$).
+
+Identify each $2$-digit tile $Z = (z_1, z_2) \in \{0, \dots, b-1\}^2$ with the integer $Z = b z_1 + z_2 \in [0, b^2 - 1]$. Since $b \equiv -1 \pmod{b+1}$,
+\[
+  \rev_2(Z) = b z_2 + z_1 \equiv -z_2 + z_1 \equiv -(b z_1 + z_2) = -Z \pmod{b + 1}.
+\]
+Furthermore, $Z = (b + 1) z_1 + (z_2 - z_1)$ with $|z_2 - z_1| \le b - 1 < b + 1$, so
+\[
+  Z \equiv 0 \pmod{b + 1} \iff z_1 = z_2 \quad (\text{repunit}).
+\]
+Write $X_t = (x_1, x_2)$ and $Y_t = (y_1, y_2)$. At each step $t$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item If $X_t + \rev_2(Y_t) = b^2 - 1$, then digitwise $x_1 + y_2 = b - 1$ and $x_2 + y_1 = b - 1$; hence both wire zones sum to $(b-1)^{2k}$ before carry and become single-digit repunits in $\{0, b-1\}$ at step $t + 1$ (satisfying $X_{t+1} \equiv Y_{t+1} \equiv 0 \pmod{b+1}$). Moreover, because $0 \le x_1 + y_2,\, x_2 + y_1 \le 2b - 2$ prevents any carry out of the units column when summing to $b^2 - 1 = b(b - 1) + (b - 1)$, we have
+  \[
+    X_t + \rev_2(Y_t) = b^2 - 1
+    \iff x_1 + y_2 = b - 1 \text{ and } x_2 + y_1 = b - 1
+    \iff Y_t + \rev_2(X_t) = b^2 - 1,
+  \]
+  showing that one wire cannot hit $b^2 - 1$ while the other remains autonomous.
+  \item Otherwise, by the equivalence above, both wires are autonomous ($X_t + \rev_2(Y_t) \neq b^2 - 1$ and $Y_t + \rev_2(X_t) \neq b^2 - 1$). Because $b^2 \equiv 1 \pmod{b+1}$, the steady-state base-$b^2$ tile sums $u_t = (X_t + \rev_2(Y_t) + c_L) \bmod b^2 = X_t + \rev_2(Y_t) - c_L(b^2 - 1)$ and $v_t = (Y_t + \rev_2(X_t) + c_R) \bmod b^2$ satisfy
+  \[
+    u_t \equiv X_t - Y_t \pmod{b + 1}, \qquad
+    v_t \equiv Y_t - X_t \equiv -u_t \pmod{b + 1}.
+  \]
+  On the right end (LSB), indices never shift, so $Y_{t+1} = v_t \equiv -u_t \pmod{b+1}$. On the left end (MSB), if $\ovf_t = 0$ then $X_{t+1} = u_t$; however, at the first step $t_0 \in \{0, \dots, p - 1\}$ with $\ovf_{t_0} = 1$ (which exists since $\Delta \ge 1$), prepending $1$ base-$b$ digit shifts the left $2$-digit tile frame by $1$ base-$b$ position. On a $2$-periodic digit stream, a $1$-digit shift swaps $(u_{t_0,1}, u_{t_0,2}) \mapsto (u_{t_0,2}, u_{t_0,1}) = \rev_2(u_{t_0})$, giving
+  \[
+    X_{t_0 + 1} = \rev_2(u_{t_0}) \equiv -u_{t_0} \equiv Y_{t_0 + 1} \pmod{b + 1}.
+  \]
+  At the very next step $t_0 + 1 \to t_0 + 2$, whether case~(1) or case~(2) occurs and whether $\ovf_{t_0 + 1}$ is $0$ or $1$ (since $\rev_2(0) \equiv 0$),
+  \[
+    u_{t_0 + 1} \equiv X_{t_0 + 1} - Y_{t_0 + 1} \equiv 0 \pmod{b + 1}, \qquad
+    v_{t_0 + 1} \equiv Y_{t_0 + 1} - X_{t_0 + 1} \equiv 0 \pmod{b + 1},
+  \]
+  locking $X_t \equiv Y_t \equiv 0 \pmod{b + 1}$ permanently for all $t \ge t_0 + 2$.
+\end{enumerate}
+Since the bulk tile sequence is $p$-periodic ($X_{t+p} = X_t$, $Y_{t+p} = Y_t$), both $W_L = X_0$ and $W_R = Y_0$ are divisible by $b + 1$, hence single-digit repunits.
+\end{proof}
+
+Consequently, $d = 3$ is the \emph{minimal} multi-digit wire-tile width that survives length overflow.
+
+% ==============================================================================
+\section{Unconditional Obstruction Bounds in Base 10}
+\label{sec:b10}
+% ==============================================================================
+
+\subsection{Main Base-10 No-Go Theorem}
+
+Deploying our sound, width-independent provers (\texttt{src/\allowbreak base10\_\allowbreak factored\_\allowbreak sweep.cpp}, \texttt{src/\allowbreak factored\_\allowbreak stage3.cpp}, \texttt{src/\allowbreak single\_\allowbreak wire\_\allowbreak prover.cpp}, and \texttt{src/\allowbreak period2\_\allowbreak wire\_\allowbreak prover.cpp}) yields the following unconditional obstruction bounds in Base~10.
+
+\begin{theorem}[Unconditional Base-10 Obstruction Bounds Across $d = 1, 2, 3$ Wires]
+\label{thm:b10}
+In Base $b = 10$, across \emph{all} outer shell widths $m \in [1, \infty)$ and \emph{all} center widths $\ell_0 \in [1, \infty)$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \emph{Complementary $d = 1$ Wires:} No gadget $X_0(k) = P_0 \cdot w_L^k \cdot C_0 \cdot w_R^k \cdot S_0$ with $w_L + w_R = 9$ exists with outer period $p_1 \le 16$ and minimal even-overflow center period $p_2 \le 32$ (all $366{,}276{,}479$ canonical signatures closed; zero open cases). In particular, for $p_1 \in \{2, \dots, 10, 13, 14, 15\}$ (where \texttt{Outer} exhausts $100\%$ of post-$\bmod\,9$ signatures), $\{0, 9\}$ gadgets are ruled out for \emph{every} center period multiple $p = r p_1$ ($r \ge 1$) by Proposition~\ref{prop:soundness}(2). Moreover, $p_1 = 11$ ($m = 29$) and $p_1 = 12$ ($m = 53$) are the unique canonical signatures in $p_1 \le 15$ admitting valid Base-10 $\{0, 9\}$ outer shells, and both are unconditionally refuted across all cyclic rotations by \texttt{CenterAutomaton}.
+  \item \emph{Autonomous $d = 1$ Single-Wires and Bi-Wires:} No single-wire gadget $P_0 \cdot w_0^k \cdot S_0$ ($5{,}495$ signatures; plus $13{,}722$ of $13{,}724$ signatures exhausted at $p = 16$) and no center-coupled bi-wire gadget $P_0 \cdot w_0^{k_L} \cdot C_0 \cdot w_0^{k_R} \cdot S_0$ ($1{,}694$ canonical overflow signatures) over $\{3, 6\}$ or $\{5, 1, 2, 4, 8, 7\}$ exists with period $p \le 15$.
+  \item \emph{Period-2 Wire Tiles ($d = 2$):} No non-repunit $2$-digit wire-tile gadget exists at \emph{any} period $p \in [1, \infty)$ (Theorem~\ref{thm:p2collapse}).
+  \item \emph{Period-3 Wire Tiles ($d = 3$):} No non-repunit $3$-digit wire-tile gadget $P_0 \cdot W_L^k \cdot C_0 \cdot W_R^k \cdot S_0$ exists with period $p \le 15$ ($1{,}949$ active overflow signatures covering all $25{,}896$ closed $3$-digit tile walks; zero open cases).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Complete Verification Tables}
+
+Tables~\ref{tab:b10_09} and~\ref{tab:b10_auto} record the exact signature counts, pruning breakdown, and wall-clock runtimes executed across a $192$-vCPU Intel Xeon Platinum 8488C node ($1.5\text{ TiB}$ RAM). Grouping signatures by canonical overflow necklace $\ovf$ in \texttt{src/\allowbreak base10\_\allowbreak factored\_\allowbreak sweep.cpp} exploits Theorem~\ref{thm:factor} directly: Half-A ($\mathcal{A}_u$, finite extinction depth $U$, and seam hash table $\texttt{targetsB}$) is built \emph{once} per canonical $\ovf$ necklace and shared across all $2^{p_1}$ choices of $c_R$, eliminating $> 97\%$ of post-$\bmod\,9$ signatures in $O(1)$ whenever $\mathcal{A}_1 = \emptyset$ or $\texttt{targetsB} = \emptyset$. Across all $366{,}276{,}479$ canonical signatures for $2 \le p_1 \le 16$, $193{,}053{,}634$ ($52.71\%$) vanish modulo $9$ (Corollary~\ref{cor:mod9}), $173{,}220{,}099$ ($47.29\%$) exhaust in factored \texttt{OuterAutomaton} for all $m \in [1, \infty)$, and the remaining $2{,}746$ (comprising the unique $p_1 = 11$ and $p_1 = 12$ outer shells plus $2{,}744$ deep $p_1 = 16$ signatures hitting the $1.5 \times 10^7$ Half-B cap) are refuted across every cyclic rotation by $192$-bit \texttt{FlatCenter192} ($p_2 \le 32$, $\mathrm{Open} = 0$).
+
+\begin{table}[ht]
+\centering
+\caption{Base-10 complementary $\{0, 9\}$ wire sweep using \texttt{src/\allowbreak base10\_\allowbreak factored\_\allowbreak sweep.cpp} ($192$ threads). All $366{,}276{,}479$ canonical signatures through $p_1 = 16$ ($p_2 \le 32$) close unconditionally with $\mathrm{Open} = 0$.}
+\label{tab:b10_09}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$p_1$ & Max $p_2$ & Canon.\ Sigs & Killed $\bmod\,9$ & \texttt{Outer} ($\forall m$) & \texttt{Center} ($\forall \ell_0$) & Outer Hits & Open & Time \\
+\midrule
+2 & 4 & 7 & 3 & 4 & 0 & 0 & \textbf{0} & $0.31\text{ s}$ \\
+3 & 6 & 20 & 0 & 20 & 0 & 0 & \textbf{0} & $0.41\text{ s}$ \\
+4 & 8 & 64 & 39 & 25 & 0 & 0 & \textbf{0} & $0.47\text{ s}$ \\
+5 & 10 & 200 & 0 & 200 & 0 & 0 & \textbf{0} & $1.59\text{ s}$ \\
+6 & 12 & 686 & 590 & 96 & 0 & 0 & \textbf{0} & $0.62\text{ s}$ \\
+7 & 14 & 2,324 & 0 & 2,324 & 0 & 0 & \textbf{0} & $5.67\text{ s}$ \\
+8 & 16 & 8,194 & 5,439 & 2,755 & 0 & 0 & \textbf{0} & $23.10\text{ s}$ \\
+9 & 18 & 29,084 & 0 & 29,084 & 0 & 0 & \textbf{0} & $4.87\text{ s}$ \\
+10 & 20 & 104,860 & 69,771 & 35,089 & 0 & 0 & \textbf{0} & $5.09\text{ s}$ \\
+11 & 22 & 381,116 & 0 & 381,115 & 1\textsuperscript{\dag} & 1 & \textbf{0} & $68.59\text{ s}$ \\
+12 & 24 & 1,398,148 & 1,242,470 & 155,677 & 1\textsuperscript{\ddag} & 1 & \textbf{0} & $30.09\text{ s}$ \\
+13 & 26 & 5,161,592 & 0 & 5,161,592 & 0 & 0 & \textbf{0} & $16.58\text{ s}$ \\
+14 & 28 & 19,173,958 & 12,781,083 & 6,392,875 & 0 & 0 & \textbf{0} & $52.92\text{ s}$ \\
+15 & 30 & 71,580,752 & 0 & 71,580,752 & 0 & 0 & \textbf{0} & $130.60\text{ s}$ \\
+\textbf{16} & \textbf{32} & \textbf{268,435,474} & \textbf{178,954,239} & \textbf{89,478,491} & \textbf{2,744} & \textbf{0}\textsuperscript{*} & \textbf{0} & \textbf{1,849.70\,s} \\
+\midrule
+\textbf{Total} & $\mathbf{\le 32}$ & \textbf{366,276,479} & \textbf{193,053,634} & \textbf{173,220,099} & \textbf{2,746} & \textbf{2} & \textbf{0} & \textbf{36.51\,min} \\
+\bottomrule
+\multicolumn{9}{@{}l}{\footnotesize \textsuperscript{\dag,\ddag}Genuine $m = 29$ ($p_1 = 11$) and $m = 53$ ($p_1 = 12$) Base-10 $\{0, 9\}$ outer shells (Section~\ref{sec:b10_outerhit}); Full Hits $= 0$ everywhere.}\\
+\multicolumn{9}{@{}l}{\footnotesize \textsuperscript{*}At $p_1 = 16$, \texttt{Outer Hits} $= 0$ counts outer closures within the $1.5 \times 10^7$ Half-B arena cap; the $2{,}744$ signatures reaching}\\
+\multicolumn{9}{@{}l}{\footnotesize \phantom{\textsuperscript{*}}that cap were refuted at $p_2 \in \{16, 32\}$ across all cyclic rotations by \texttt{FlatCenter192} ($\mathrm{Open} = 0$).}
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Base-10 autonomous $d = 1$ bi-wire and $d = 3$ tile-wire outer-shell sweeps (\texttt{src/period2\_wire\_prover.cpp}, $p \le 15$, $192$ cores). Iterative pruning of the $10^6$-state $d = 3$ tile graph leaves $7{,}338$ non-repunit cycle states across $13$ SCCs supporting $\ovf = 1$. In addition, \texttt{src/single\_wire\_prover.cpp} independently exhausts all $5{,}495$ Base-10 single-wire signatures for $p \le 15$ in $0.83\text{ s}$ with $\mathrm{Hits} = \mathrm{Open} = 0$ (and $13{,}722$ of $13{,}724$ through $p = 16$ with $\mathrm{Hits} = 0$).}
+\label{tab:b10_auto}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}r|rrrr|rrrrr@{}}
+\toprule
+& \multicolumn{4}{c|}{Autonomous $d = 1$ Bi-Wires} & \multicolumn{5}{c}{Autonomous $d = 3$ Non-Repunit Tile-Wires} \\
+$p$ & Ovf Sigs & Exhausted & Hits/Open & Time & Active Sigs & Tile Walks & Exhausted & Hits/Open & Time \\
+\midrule
+2 & 2 & 2 & 0 / 0 & $11.7\text{ ms}$ & 1 & 6 & 1 & 0 / 0 & $10.2\text{ ms}$ \\
+3 & --- & --- & --- & --- & 1 & 6 & 1 & 0 / 0 & $9.6\text{ ms}$ \\
+4 & 5 & 5 & 0 / 0 & $9.1\text{ ms}$ & 3 & 36 & 3 & 0 / 0 & $9.5\text{ ms}$ \\
+5 & --- & --- & --- & --- & 1 & 6 & 1 & 0 / 0 & $9.2\text{ ms}$ \\
+6 & 13 & 13 & 0 / 0 & $8.3\text{ ms}$ & 12 & 486 & 12 & 0 / 0 & $9.8\text{ ms}$ \\
+7 & --- & --- & --- & --- & 5 & 30 & 5 & 0 / 0 & $10.3\text{ ms}$ \\
+8 & 35 & 35 & 0 / 0 & $982.3\text{ ms}$ & 19 & 294 & 19 & 0 / 0 & $13.4\text{ ms}$ \\
+9 & --- & --- & --- & --- & 24 & 216 & 24 & 0 / 0 & $23.4\text{ ms}$ \\
+10 & 107 & 107 & 0 / 0 & $10.4\text{ ms}$ & 56 & 582 & 56 & 0 / 0 & $29.5\text{ ms}$ \\
+11 & --- & --- & --- & --- & 39 & 348 & 39 & 0 / 0 & $47.1\text{ ms}$ \\
+12 & 351 & 351 & 0 / 0 & $1.51\text{ s}$ & 269 & 8,592 & 269 & 0 / 0 & $5.07\text{ s}$ \\
+13 & --- & --- & --- & --- & 150 & 984 & 150 & 0 / 0 & $179.7\text{ ms}$ \\
+14 & 1,181 & 1,181 & 0 / 0 & $1.11\text{ s}$ & 669 & 7,290 & 669 & 0 / 0 & $10.74\text{ s}$ \\
+\textbf{15} & --- & --- & --- & --- & \textbf{700} & \textbf{7,020} & \textbf{700} & \textbf{0 / 0} & \textbf{735.3\,ms} \\
+\midrule
+\textbf{Total} & \textbf{1,694} & \textbf{1,694} & \textbf{0 / 0} & \textbf{3.64\,s} & \textbf{1,949} & \textbf{25,896} & \textbf{1,949} & \textbf{0 / 0} & \textbf{16.89\,s} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Discovery and Center-Refutation of the Two Base-10 \texorpdfstring{$\{0, 9\}$}{\{0, 9\}} Outer Shells (\texorpdfstring{$p_1 = 11, m = 29$}{p1 = 11, m = 29} and \texorpdfstring{$p_1 = 12, m = 53$}{p1 = 12, m = 53})}
+\label{sec:b10_outerhit}
+
+Because \texttt{base10\_factored\_sweep.cpp} tests exact factored outer closure before invoking \texttt{CenterAutomaton}, Table~\ref{tab:b10_09} establishes a sharp threshold: \emph{zero} complementary $\{0, 9\}$ outer shells of any width $m \in [1, \infty)$ exist in Base~10 for $p_1 \le 10$, and across all $96{,}301{,}462$ canonical signatures in $11 \le p_1 \le 15$ \emph{only two} canonical signatures admit valid $\{0, 9\}$ outer shells:
+
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+  \item \emph{Minimal Base-10 $\{0, 9\}$ Outer Shell ($p_1 = 11, m = 29, \Delta_1 = 4, \Delta = 2$):}
+  For the signature $c_R = (1, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0)$ and $\ovf = (0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0)$, factored \texttt{OuterAutomaton} discovers an irreducible $29$-digit outer cycle ($m \le 28$ has no solution):
+  \[
+    P_0 = 27551159537528155536419390000, \qquad
+    S_0 = 99999391364556082473606115462.
+  \]
+  Because $\Delta_1 = 4$ is even, the minimal center period is $p_2 = 11$ ($\Delta = 2$); testing \texttt{CenterAutomaton} across all $11$ cyclic rotations exhausts every reachable center state ($546$ to $1{,}458$ states per rotation; $10{,}801$ states total, verified identically in C++ and \texttt{verify\_\allowbreak theorems.py}) with zero valid seams for all $\ell_0 \in [1, \infty)$, and likewise exhausts empty at doubled period $p_2 = 22$ ($161{,}480$ to $712{,}496$ states per rotation).
+
+  \item \emph{Second Base-10 $\{0, 9\}$ Outer Shell ($p_1 = 12, m = 53, \Delta_1 = 3, p_2 = 24, \Delta = 3$):}
+  At $c_R = (1, 0, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0)$ and $\ovf = (1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)$, factored \texttt{OuterAutomaton} discovers a $53$-digit outer cycle:
+  \begin{align*}
+    P_0 &= \underline{52334698860159409}\,329297978925334065840148338339706650, \\
+    S_0 &= 946707042733841049561323530870792933\,\underline{90385107880633325}.
+  \end{align*}
+  Remarkably, its underlined $17$-digit outer prefix and $17$-digit outer suffix coincide \emph{digit-for-digit} with the $p = 12, m = 17$ autonomous $8^k$ near-miss of Section~\ref{sec:nearmiss}: extending $m$ from $17$ to $53$ absorbs the traveling defect wave into a genuine static $\{0, 9\}$ outer shell! Nevertheless, because $\Delta_1 = 3$ is odd, center closure requires $p_2 = 24$ ($\Delta = 3$), and \texttt{CenterAutomaton} exhausts every reachable center state across all $12$ cyclic rotations with zero valid seams for all $\ell_0 \in [1, \infty)$ (verified independently in \texttt{verify\_theorems.py}).
+\end{enumerate}
+
+\subsection{Anatomy of the 36-Step Base-10 Near-Miss}
+\label{sec:nearmiss}
+
+Although all $p \le 15$ autonomous single-wire and bi-wire seams fail to close cleanly, the Myhill-Nerode outer automaton uncovered a striking near-miss at $p = 12$, $\ovf = (1,0,0,0,1,0,0,0,1,0,0,0)$ ($\Delta = 3$), depth $m = 17$:
+\[
+  P_0 = 52334698860159409, \qquad w_0 = 8, \qquad S_0 = 90385107880633325.
+\]
+For every $k \ge 15$:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+  \item $T_{10}^t(P_0 \cdot 8^k \cdot S_0)$ is non-palindromic for all $0 \le t < 12$, as the interior wire traverses two full cycles of $8 \to 7 \to 5 \to 1 \to 2 \to 4 \to 8$.
+  \item After $12$ steps,
+  \[
+    T_{10}^{12}(P_0 \cdot 8^k \cdot S_0) = P_0 \cdot 88038 \cdot 8^{k-7} \cdot 94088 \cdot S_0:
+  \]
+  all $17$ outer digits on both ends plus two adjacent wire digits close identically, while the $3$ pending overflow digits emit an interior defect $(038, 940)$ at depth $19$.
+  \item Because carry damping (Lemma~\ref{lem:damping}) isolates the outer $17$ digits from depth $19$ for multiple periods, the exact $17$-digit prefix $P_0$ recurs at $t = 0, 12, 24, 36$ ($36$ consecutive steps) before the inward defect wave erodes the outer boundary. Exhaustion of all $136{,}653$ autonomous states in that signature proves no deeper $m > 17$ heals the defect onto an autonomous $8^k$ wire---whereas switching the inner seam at depth $53$ to complementary $\{0, 9\}$ wires yields precisely the $m = 53$ $\{0, 9\}$ outer shell of Section~\ref{sec:b10_outerhit}(2).
+\end{enumerate}
+
+This near-miss and its $m = 53$ complementary-wire completion illuminate a concrete physical mechanism: static outer boundaries in Base~10 \emph{do} close at $p = 12$, shifting the obstruction entirely to interior center compatibility.
+
+% ==============================================================================
+\section{Discussion and Open Problems}
+\label{sec:open}
+% ==============================================================================
+
+Our results open four concrete computational and theoretical frontiers:
+
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+  \item \emph{Higher Center Multiplicity and $p_1 \ge 17$ in Base~10:}
+  Theorem~\ref{thm:b10}(1) rules out all $\{0, 9\}$ complementary-wire gadgets through $p_1 = 16$ ($p_2 \le 32$, $366.28 \times 10^6$ canonical signatures), while Section~\ref{sec:b10_outerhit} shows that genuine $\{0, 9\}$ outer shells exist at $p_1 = 11, m = 29$ and $p_1 = 12, m = 53$ (both refuted at their minimal even-overflow center periods $p_2 = 11, 22$ and $p_2 = 24$). Testing higher center period multiples $p = r p_1$ ($r \ge 3$) on surviving outer shells and extending factored search to $p_1 \in \{17, 18\}$ (where $p_1 = 18 \equiv 0 \pmod 6$ again enjoys an $88.9\%$ $\bmod\,9$ reduction) are immediate next targets.
+
+  \item \emph{Traveling-Wave / Multi-Zone Shock-Absorber Gadgets:}
+  The $p = 12, m = 17$ autonomous near-miss of Section~\ref{sec:nearmiss} motivates generalizing static bi-wires to three-wire traveling-wave architectures $P_0 \cdot W_1^k \cdot M_1 \cdot W_2^k \cdot M_2 \cdot W_3^k \cdot S_0$, where a constant-speed defect wave emitted by $(P_0, S_0)$ propagates across $W_1^k$ and is absorbed by an interior transducer $(M_1, M_2)$.
+
+  \item \emph{Infinitely Many Non-Power-of-2 Lychrel Bases:}
+  Our growing catalog of period-$4$ Lychrel bases along $b = 24t + 2$ (with nearly half of all tested bases admitting period-$2$ outer shells) strongly suggests that infinitely many non-power-of-2 Lychrel bases exist. Because Theorem~\ref{thm:rigid} rules out any fixed-$(p, m, \ell_0, \mathbf{c})$ proof, establishing infinitude will require a parametric construction whose shell width $m(b)$ or period $p(b)$ grows systematically with $b$.
+
+  \item \emph{Unconditional $\Q$-Rigidity for Arbitrary Carry Templates:}
+  While Theorem~\ref{thm:rigid}(1) proves fixed-base invertibility unconditionally for all $(p_1, m, \ovf)$ and Theorem~\ref{thm:rigid}(2) verifies $\Q$-nullity $0$ across every known two-wire certificate (including the recovered $m = 91, p = 8$ Base-20 template), it remains an appealing algebraic problem to prove unconditionally that the base-slope $\lambda_t$ in the overdetermined wire equation never vanishes for any consistent carry template.
+\end{enumerate}
+
+% ==============================================================================
+\appendix
+\section{Zero-Dependency Formal Verification Protocol and Digit Certificates}
+\label{app:verify}
+% ==============================================================================
+
+To ensure complete reproducibility without external algebra systems or theorem-prover dependencies, the companion suite provides two standalone Python~3 standard-library verifiers:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \texttt{verify\_certificates.py} ($< 1.0\text{ s}$): Verifies all $35$ Lychrel gadget certificates in Table~\ref{tab:bases} (loading the $19$ bases $1538 \le b \le 56762$ from \texttt{data/\allowbreak certificates\_extended.json}) by executing exact base-$b$ reverse-and-add across $k \in \{1, \dots, \max(7, p + 2)\}$ (strictly exceeding $p$ on every two-wire certificate, including Base~20 at $p = 8$, Base~16 at $p = 10$, and Base~32 at $p = 12$, plus $k \in \{1, \dots, 13\}$ for the Base-4 single-wire gadget), confirming non-palindromicity at every intermediate step $0 \le t < p$ and exact closure $T_b^p(X(k)) = X(k + \Delta)$. In addition, for every two-wire certificate it performs an explicit step-by-step wire-invariance assertion comparing $T_b^s(X(2))$ and $T_b^s(X(3))$ across all $0 \le s < p$: confirming at each step $s$ that $\len_b(T_b^s(X(3))) = \len_b(T_b^s(X(2))) + 2$, verifying complementary wire digits $\{w_L^{(s)}, w_R^{(s)}\} = \{0, b - 1\}$ across both wire zones, and checking that deleting one $w_L^{(s)}$ from the left wire zone and one $w_R^{(s)}$ from the right wire zone of $T_b^s(X(3))$ reproduces $T_b^s(X(2))$ identically. Because carry propagation through $(w_L^{(s)} + w_R^{(s)})^k = (b - 1)^k$ is memoryless for all $k \ge 1$ (and single-wire carries damp within $1$ digit per step by Lemma~\ref{lem:damping}), this finite check constitutes an exact inductive proof for all $k \ge 1$.
+  \item \texttt{verify\_theorems.py} ($\approx 8\text{ s}$): Uses exact integer and rational arithmetic (\texttt{fractions.Fraction}) to verify: (1) Theorem~\ref{thm:det} for $b \le 10, k \ge 2$ and the sharp $k = 1$ law for $b \le 16$; (2) Theorem~\ref{thm:mod} and Corollaries~\ref{cor:nonpal}--\ref{cor:lift} step-by-step across all $34$ two-wire certificates; (3) Theorem~\ref{thm:rigid}(1) across $456$ triples $(p_1, \ovf, m)$ and Theorem~\ref{thm:rigid}(2) ($\Q$-nullity $= 0$, exact base recovery) across all $34$ two-wire certificates; (4) Theorem~\ref{thm:p2collapse} exhaustively across all $2$-digit tile pairs in bases $b = 2, \dots, 16$; and (5) Theorem~\ref{thm:factor} ($\mathcal{R}_u = \mathcal{A}_u \times \mathcal{B}_u$) plus independent verification and center-refutation of both the $p_1 = 11, m = 29$ and $p_1 = 12, m = 53$ Base-10 $\{0, 9\}$ outer shells.
+\end{itemize}
+
+For self-contained reference, we record the explicit colon-delimited base-$b$ tuples $(P_0, w_L, C_0, w_R, S_0)$ for the recovered Base-20 certificate and the four compact post-1996 bases ($b \in \{50, 77, 98, 146\}$); the multi-thousand-digit certificates for $1010 \le b \le 56762$ are provided in machine-readable form in \texttt{verify\_\allowbreak certificates.py} and \texttt{data/\allowbreak certificates\_\allowbreak extended.json}.
+
+\noindent\textbf{Base 20 (Seal 1996~\cite{Seal1996}, explicit $211$-digit certificate recovered and proved unique across all $11{,}495$ canonical $\{0,19\}$ signatures for $2 \le p_1 \le 8$ ($0$ solutions for $p_1 \le 7$); $p = 8, \Delta = 1, m = 91, \ell_0 = 27$, $w_L = 0, w_R = 19$):}
+\begin{flushleft}\ttfamily\scriptsize
+P0 = 11:18:1:15:0:3:5:8:15:19:11:6:18:14:10:14:6:2:9:9:2:9:6:3:7:7:10:3:8:11: \\
+\hspace*{2.4em}8:7:14:11:14:10:3:13:11:3:2:13:2:19:6:2:0:17:5:1:17:4:0:13:5:5:10:17:11:18: \\
+\hspace*{2.4em}9:10:11:11:15:13:14:0:5:9:0:14:4:8:3:14:4:9:13:8:4:13:16:11:15:1:17:9:9:5:0 \\
+C0 = 10:15:0:15:19:13:4:8:3:10:10:11:2:15:2:10:10:11:2:8:5:13:18:15:1:15:9 \\
+S0 = 19:4:9:9:18:2:14:10:16:13:5:9:12:9:4:13:3:9:4:13:0:9:6:1:13:12:16:12:10: \\
+\hspace*{2.4em}10:10:18:11:16:9:6:5:12:0:4:17:2:5:16:0:3:6:19:3:13:2:2:10:13:4:11:13:10:15: \\
+\hspace*{2.4em}8:8:11:7:3:10:7:7:2:7:10:1:9:10:1:5:14:10:14:19:6:11:0:16:8:5:2:19:14:2:18:10
+\end{flushleft}
+
+\medskip\noindent\textbf{Base 77 (New; $p = 6, \Delta = 1, m = 5, \ell_0 = 51$, $w_L = 0, w_R = 76$, $63$-digit $k=1$ seed):}
+\begin{flushleft}\ttfamily\scriptsize
+P0 = 51:60:47:38:0 \\
+C0 = 29:16:11:71:41:72:28:36:31:28:53:73:14:37:28:62:0:56:72:0:17:70:9:75:22: \\
+\hspace*{2.4em}63:22:75:8:70:18:1:71:56:1:61:27:38:14:73:54:27:31:36:27:73:41:71:12:16:28 \\
+S0 = 76:38:48:59:50
+\end{flushleft}
+
+\noindent\textbf{Base 50 (Independent~\cite{Mizopl2026}; $p = 4, \Delta = 1, m = 37, \ell_0 = 8$, $w_L = 0, w_R = 49$, $84$-digit $k=1$ seed):}
+\begin{flushleft}\ttfamily\scriptsize
+P0 = 49:2:44:11:26:45:10:28:41:18:14:21:7:33:31:36:26:46:8:32:33:32:34:30:38: \\
+\hspace*{2.4em}24:2:43:13:24:1:45:9:30:37:25:0 \\
+C0 = 12:15:22:32:32:22:16:12 \\
+S0 = 49:24:37:31:9:45:2:24:12:43:3:23:37:30:34:32:33:33:8:45:26:36:31:34:8: \\
+\hspace*{2.4em}21:14:17:40:29:10:44:27:11:44:2:48
+\end{flushleft}
+
+\noindent\textbf{Base 98 (Independent~\cite{Mizopl2026}; $p = 4, \Delta = 1, m = 37, \ell_0 = 15$, $w_L = 0, w_R = 97$, $91$-digit $k=1$ seed):}
+\begin{flushleft}\ttfamily\scriptsize
+P0 = 97:2:92:11:74:47:4:87:21:54:85:26:46:5:85:25:48:1:93:9:78:39:20:55:83: \\
+\hspace*{2.4em}30:38:21:53:87:22:52:89:18:60:73:49 \\
+C0 = 24:30:68:93:36:63:0:83:0:62:36:93:68:31:24 \\
+S0 = 48:73:61:18:88:53:22:86:54:22:38:29:82:56:21:38:78:9:93:2:48:24:85:6:46: \\
+\hspace*{2.4em}25:84:55:21:87:5:46:74:11:92:2:96
+\end{flushleft}
+
+\noindent\textbf{Base 146 (Independent~\cite{Mizopl2026}; $p = 4, \Delta = 1, m = 80, \ell_0 = 6$, $w_L = 145, w_R = 0$, $168$-digit $k=1$ seed):}
+\begin{flushleft}\ttfamily\scriptsize
+P0 = 1:143:5:134:23:98:93:104:82:126:40:66:13:117:57:32:79:131:30:84:121:50:46: \\
+\hspace*{2.4em}53:39:67:11:121:49:48:49:47:51:43:59:27:89:111:70:6:131:29:86:117:58:30:83: \\
+\hspace*{2.4em}123:46:54:37:71:3:137:17:110:71:4:135:21:102:85:120:52:42:61:23:97:95:100: \\
+\hspace*{2.4em}90:110:72:2:139:13:118:55:36:72 \\
+C0 = 145:36:10:92:9:37 \\
+S0 = 0:73:35:55:118:13:140:1:71:110:90:100:96:98:23:61:41:51:120:86:102:21:136: \\
+\hspace*{2.4em}3:71:110:17:138:3:71:37:53:45:124:84:29:57:118:86:29:132:5:69:112:90:27:59: \\
+\hspace*{2.4em}43:51:47:49:47:49:122:11:67:39:53:45:49:122:84:29:132:80:31:57:118:13:65: \\
+\hspace*{2.4em}39:126:82:104:94:98:23:134:5:143
+\end{flushleft}
+
+% ==============================================================================
+\begin{thebibliography}{99}
+
+\bibitem{Brousseau1969}
+Brother~A.~Brousseau, \emph{Palindromes by addition in base two}, Math.\ Mag.\ \textbf{42} (1969), no.~5, 254--256.
+
+\bibitem{Dolbeau2015}
+R.~Dolbeau, \emph{196 Palindrome Quest: One Billion Digits Milestone}, distributed computation archive (2011--2015), documented at \url{http://www.p196.org/}.
+
+\bibitem{Duncan1965}
+D.~C.~Duncan, \emph{Sufficiency conditions for the nonexistence of palindromic numbers}, cited in C.~W.~Trigg, Math.\ Mag.\ \textbf{40} (1967), and M.~T.~Rebmann and F.~Groat (1965).
+
+\bibitem{Gruenberger1984}
+F.~Gruenberger, \emph{Computer recreations: How to handle numbers with thousands of digits, and why one might want to}, Scientific American \textbf{250} (1984), no.~4, 19--26.
+
+\bibitem{Harborth1973}
+H.~Harborth, \emph{On palindromes}, Math.\ Mag.\ \textbf{46} (1973), no.~2, 96--99.
+
+\bibitem{Hughes2026Base6}
+T.~B.~Hughes, \emph{Two infinite families of base-6 Lychrel numbers: carry proofs and six-orbit counts}, Hexagon preprint \texttt{2612.02859v1} / Palomar \texttt{PALOMAR-2026-11-22-000028} (December 2026), \url{https://hexagonmath.org/2612.02859v1}.
+
+\bibitem{Hughes2026Base10}
+T.~B.~Hughes, \emph{Carry-transducer no-go theorems for base-10 multi-run Lychrel templates}, Math Discoveries / Palomar \texttt{PALOMAR-2026-12-09-000052} (December 2026), \url{https://mathdiscoveries.org/results/lychrel-base10-4run}.
+
+\bibitem{Kusayama2026}
+Y.~Kusayama, \emph{Self-similar reverse-and-add cycles and a base-9 Lychrel family}, GitHub repository \url{https://github.com/dew-web/lychrel-self-similar} (October 2026).
+
+\bibitem{Lehmer1938}
+D.~H.~Lehmer, \emph{Sujets d'\'{e}tude No.~74}, Sphinx \textbf{8} (1938), 12--13.
+
+\bibitem{Mizopl2026}
+\texttt{mizopl}, Claude, and Gemini, \emph{Mechanical template-closure proofs of Lychrel numbers in bases $b = 50$, $b = 98$, and $b = 146$ via modular carry-wire seam surgery}, GitHub repository \url{https://github.com/mizopl/lychrel-bases-50-98-146-proof} and Zenodo preprint (October 2026), \href{https://doi.org/10.5281/zenodo.23468033}{doi:10.5281/zenodo.23468033}.
+
+\bibitem{OEIS_A023108}
+OEIS Foundation Inc., \emph{Sequence A023108: Numbers that apparently never reach a palindrome under ``Reverse and Add'' in base 10}, \url{https://oeis.org/A023108}.
+
+\bibitem{OEIS_A060382}
+OEIS Foundation Inc., \emph{Sequence A060382: Smallest number in base $n$ that apparently never reaches a palindrome under ``Reverse and Add''}, \url{https://oeis.org/A060382}.
+
+\bibitem{Seal1996}
+D.~Seal, \emph{Sporadic non-palindromic reverse-and-add sequences in bases 4, 11, 17, 20, and 26}, Usenet \texttt{rec.puzzles} (January 1996), archived by K.~S.~Brown in \emph{Digit Reversal Sums Leading to Palindromes}, MathPages \texttt{kmath004}, \url{https://www.mathpages.com/home/kmath004.htm}.
+
+\bibitem{Sprague1963}
+R.~Sprague, \emph{Unterhaltsame Mathematik}, Vieweg, Braunschweig, 1961 (English transl., \emph{Recreation in Mathematics}, Blackie \& Son, 1963).
+
+\bibitem{TacoJpg2026}
+\texttt{taco-jpg} et~al., \emph{p196-algorithm}, GitHub repository \url{https://github.com/taco-jpg/p196-algorithm} (October 2026).
+
+\bibitem{Trigg1967}
+C.~W.~Trigg, \emph{Palindromes by addition}, Math.\ Mag.\ \textbf{40} (1967), no.~1, 26--28.
+
+\bibitem{VanLandingham}
+W.~Van~Landingham, \emph{The 196 Palindrome Quest}, \url{http://www.p196.org/}.
+
+\bibitem{Walker1990}
+J.~Walker, \emph{Three Years of Computing: Final Report on the Palindrome Quest}, Fourmilab (May 1990), \url{https://www.fourmilab.ch/documents/threeyears/threeyears.html}.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,29 @@
+============================================================================================================
+  Single-Wire Markov-Automaton Prover: X(k) = P0 * (w0)^k * S0
+  1) Sanity Check on Base 4 (David Seal 1996) | 2) Deep Base 10 (p<=16) | 3) Sweep Bases 3..36 (p<=8)
+============================================================================================================
+[SANITY PASS] Base  4 | p=6 (k -> k+3, k>=1) | m=11 | 0.7 ms
+              X(k) = 21330102132 (1)^k 13213003312
+
+[BASE 10 SINGLE-WIRE ({3,6} & {5,1,2,4,8,7} ALL p<=16)] Sigs=13724 | Exhausted(all m<inf)=13722 | Hits=0 | Open=2 | 70316.5 ms
+
+[single-wire no-go] Base 15 | Sigs=84 (exhausted=84, open=0) | 5.0 ms
+[single-wire no-go] Base 32 | Sigs=186 (exhausted=186, open=0) | 9.8 ms
+[single-wire no-go] Base 13 | Sigs=104 (exhausted=104, open=0) | 15.7 ms
+[single-wire no-go] Base 22 | Sigs=314 (exhausted=314, open=0) | 22.2 ms
+[single-wire no-go] Base  8 | Sigs=84 (exhausted=84, open=0) | 29.6 ms
+[single-wire no-go] Base 19 | Sigs=167 (exhausted=167, open=0) | 31.3 ms
+[single-wire no-go] Base 21 | Sigs=150 (exhausted=150, open=0) | 32.2 ms
+[single-wire no-go] Base 11 | Sigs=150 (exhausted=150, open=0) | 49.2 ms
+[single-wire no-go] Base 18 | Sigs=510 (exhausted=510, open=0) | 58.9 ms
+[single-wire no-go] Base 29 | Sigs=84 (exhausted=84, open=0) | 107.5 ms
+[single-wire no-go] Base 25 | Sigs=104 (exhausted=104, open=0) | 165.5 ms
+[single-wire no-go] Base 16 | Sigs=554 (exhausted=554, open=0) | 580.9 ms
+[single-wire no-go] Base 34 | Sigs=104 (exhausted=104, open=0) | 640.9 ms
+[single-wire no-go] Base 36 | Sigs=234 (exhausted=234, open=0) | 708.9 ms
+[single-wire no-go] Base 26 | Sigs=150 (exhausted=150, open=0) | 718.0 ms
+[single-wire no-go] Base  6 | Sigs=150 (exhausted=150, open=0) | 1590.8 ms
+[single-wire no-go] Base  7 | Sigs=104 (exhausted=104, open=0) | 1804.3 ms
+[single-wire no-go] Base 35 | Sigs=510 (exhausted=510, open=0) | 5048.3 ms
+[single-wire no-go] Base 28 | Sigs=167 (exhausted=165, open=2) | 8035.3 ms
+[single-wire no-go] Base 31 | Sigs=554 (exhausted=554, open=0) | 14196.5 ms

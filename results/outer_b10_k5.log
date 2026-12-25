@@ -1,0 +1,5 @@
+Base  k   States        Det(%)    Reachable     Traps       MaxSteps  Time(ms)  Example Trap
+--------------------------------------------------------------------------------------------
+
+Running exact b=10, k=5 (9,000,000,000 states, multi-threaded exact BFS)...
+10    5   9000000000    49.50     9000000000    0           28        64409.5   -
