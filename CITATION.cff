@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, solver, or verification suite, please cite it as below."
+authors:
+  - family-names: "Andersen"
+    given-names: "David E."
+title: "Width-Independent Markov Automata for Lychrel Gadgets"
+version: v1.0.0
+doi: 10.5281/zenodo.23468033
+date-released: 2026-12-25
+url: "https://github.com/davidx/lychrel-markov-automata"
+repository-code: "https://github.com/davidx/lychrel-markov-automata"
+license: MIT
