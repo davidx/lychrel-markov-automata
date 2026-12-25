@@ -16,16 +16,19 @@ Zero external libraries are required: every C++ solver compiles with standard `g
 ├── Makefile                        # Portable macOS (arm64/x86_64) & Linux (x86_64/aarch64) build + verification targets
 ├── README.md                       # Master package guide & reproduction runbook
 ├── SHA256SUMS.txt                  # Deterministic SHA-256 manifest for archival & blockchain timestamping
+├── SHA256SUMS.txt.ots              # OpenTimestamps Bitcoin-anchored proof for SHA256SUMS.txt
 ├── verify_certificates.py          # Standalone inductive + wire-invariance verifier for all 35 gadget certificates (<1.0s)
 ├── verify_theorems.py              # Exact Q-arithmetic / algebraic verifier for Paper Theorems 1-5 (~8s)
 ├── data/
 │   └── certificates_extended.json  # Machine-readable digit certificates for bases 1538..56762
 ├── paper/
-│   ├── manuscript.tex        # Publication-grade amsart LaTeX manuscript (complete proofs & tables)
-│   └── manuscript.pdf        # Compiled publication PDF
+│   ├── manuscript.tex              # Publication-grade amsart LaTeX manuscript (complete proofs & tables)
+│   ├── manuscript.pdf              # Compiled publication PDF
+│   └── manuscript.pdf.ots          # OpenTimestamps Bitcoin-anchored proof for manuscript.pdf
+├── results/                        # Full verification & 192-vCPU sweep logs reproducing Tables 1-4
 ├── scripts/
 │   └── run_cloud_sweeps.sh         # Turnkey Linux/macOS cloud CPU launcher
-├── src/
+└── src/
 │   ├── outer_shell.cpp             # Exact 1-bit outer-shell graph G_k(b) analyzer (Det(b) & Traps = 0 up to 34.4B states)
 │   ├── dual_automaton_prover.cpp   # Decoupled width-independent OuterAutomaton + CenterAutomaton solver
 │   ├── factored_stage3.cpp         # Theorem 3.7 Half-A x Half-B factored complementary-wire prover (recovers Base 20)
@@ -37,10 +40,7 @@ Zero external libraries are required: every C++ solver compiles with standard `g
 │   ├── single_wire_prover.cpp      # Single-wire X(k) = P0 * w0^k * S0 Markov-automaton prover (p <= 16)
 │   ├── period2_wire_prover.cpp     # Base-10 Myhill-Nerode outer prover for d=1 & d=3 bi-wire tiles (p <= 15)
 │   ├── gadget_prover.cpp           # General symbolic affine periodic-block prover
-│   ├── symbolic_hunter.cpp         # Trajectory periodic-core skeleton hunter
-│   └── archive/                    # Earlier single-threaded & exploratory solver prototypes
-└── dist/
-    └── lychrel-automata-package.tar.gz   # Clean self-contained archival tarball
+    └── symbolic_hunter.cpp         # Trajectory periodic-core skeleton hunter
 ```
 
 ---
