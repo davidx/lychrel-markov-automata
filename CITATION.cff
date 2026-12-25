@@ -5,7 +5,7 @@ authors:
     given-names: "David E."
 title: "Width-Independent Markov Automata for Lychrel Gadgets"
 version: v1.0.0
-doi: 10.5281/zenodo.23468033
+doi: 10.5281/zenodo.25632130
 date-released: 2026-12-25
 url: "https://github.com/davidx/lychrel-markov-automata"
 repository-code: "https://github.com/davidx/lychrel-markov-automata"
