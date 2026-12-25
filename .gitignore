@@ -1,0 +1,8 @@
+.DS_Store
+__pycache__/
+bin/
+dist/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
