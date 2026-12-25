@@ -1,7 +1,10 @@
 # Width-Independent Markov Automata for Lychrel Gadgets
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25632130.svg)](https://doi.org/10.5281/zenodo.25632130)
+
 **Author:** David E. Andersen  
-**Repository:** <https://github.com/davidx/lychrel-markov-automata>
+**Repository:** `https://github.com/davidx/lychrel-markov-automata`  
+**DOI:** [10.5281/zenodo.25632130](https://doi.org/10.5281/zenodo.25632130)
 
 Self-contained research manuscript, formal verification suite, and portable C++20 compute package for **Lychrel gadgets** across positional bases $b \ge 2$—including **Base 10 (the 196 Problem)**.
 
@@ -78,4 +81,18 @@ make all
 
 # 3. Rebuild dist/lychrel-automata-package.tar.gz:
 make package
+```
+
+## Citation
+
+```bibtex
+@misc{andersen2026lychrel,
+  author       = {Andersen, David E.},
+  title        = {Width-Independent Markov Automata for Lychrel Gadgets},
+  year         = {2026},
+  publisher    = {Zenodo},
+  version      = {v1.0.0},
+  doi          = {10.5281/zenodo.25632130},
+  url          = {https://doi.org/10.5281/zenodo.25632130}
+}
 ```
