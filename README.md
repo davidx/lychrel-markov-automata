@@ -21,8 +21,8 @@ Zero external libraries are required: every C++ solver compiles with standard `g
 ├── data/
 │   └── certificates_extended.json  # Machine-readable digit certificates for bases 1538..56762
 ├── paper/
-│   ├── manuscript_draft.tex        # Publication-grade amsart LaTeX manuscript (complete proofs & tables)
-│   └── manuscript_draft.pdf        # Compiled publication PDF
+│   ├── manuscript.tex        # Publication-grade amsart LaTeX manuscript (complete proofs & tables)
+│   └── manuscript.pdf        # Compiled publication PDF
 ├── scripts/
 │   └── run_cloud_sweeps.sh         # Turnkey Linux/macOS cloud CPU launcher
 ├── src/
