@@ -1,6 +1,7 @@
 # Width-Independent Markov Automata for Lychrel Gadgets
 
-**Author:** David E. Andersen
+**Author:** David E. Andersen  
+**Repository:** <https://github.com/davidx/lychrel-markov-automata>
 
 Self-contained research manuscript, formal verification suite, and portable C++20 compute package for **Lychrel gadgets** across positional bases $b \ge 2$—including **Base 10 (the 196 Problem)**.
 
