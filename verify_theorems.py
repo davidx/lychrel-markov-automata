@@ -3,16 +3,20 @@
 Standalone Zero-Dependency Exact Verifier for Algebraic Theorems in the Paper
 =============================================================================
 Uses exact integer and rational arithmetic (fractions.Fraction) to verify:
-  1. Theorem 1 (Outer-Shell Determinism Identity): Det(G_k(b)) == (b^2 - 1) / (2 * b^2) for k >= 2.
+  1. Theorem 1 (Outer-Shell Determinism Identity): tests Det(G_k(b)) == (b^2 - 1) / (2 * b^2) across
+     2 <= b <= 10, k in {2, 3} (within state cap 250,000), plus k = 1 across 2 <= b <= 16.
   2. Theorem 2 (Carry Conservation & Mod-(b-1) Obstructions): exact step-by-step invariants across
-     all 14 proven two-wire Lychrel base certificates (including 50, 77, 98, 146, 1010, 1106).
-  3. Theorem 3 (Fixed-Period Carry-Template Rigidity): builds the homogeneous/inhomogeneous rational
-     carry-coupled system with base `b` as an unknown over Q and proves exact nullity == 0 (unique b).
-  4. Theorem 4 (Universal Period-2 Wire Collapse): verifies across bases b = 2..16 that ZERO non-repunit
-     2-digit wire-tile SCCs survive any length-overflow step (ovf = 1).
-  5. Theorem 5 (Prefix-Suffix Outer Factorization & Minimal Base-10 {0,9} Outer Shell): verifies exact
-     layer-by-layer Cartesian product R_u == A_u x B_u and verifies the irreducible 29-digit Base-10
-     outer shell at p1 = 11 together with its complete 11-rotation CenterAutomaton refutation.
+     all 33 two-wire Lychrel certificates with b >= 3 (skipping b = 2, where b - 1 = 1 is trivial).
+  3. Theorem 3 (Fixed-Period Carry-Template Rigidity): tests homogeneous outer monodromy across 456
+     triples (1 <= p1 <= 5, 1 <= m <= 8) and proves exact Q-nullity == 0 across all 34 two-wire
+     certificates with base `b` treated as a rational unknown over Q.
+  4. Theorem 4 (Universal Period-2 Wire Collapse): tests all 2-digit wire-tile pairs across bases
+     2 <= b <= 16, confirming collapse to repunits within 1 step after ovf = 1.
+  5. Theorem 5 (Prefix-Suffix Outer Factorization & Base-10 {0,9} Outer Shells): tests exact
+     layer-by-layer Cartesian product R_u == A_u x B_u on finite test cases, verifies outer closure
+     of both the p1 = 11 (m = 29) and p1 = 12 (m = 53) Base-10 {0,9} outer shells, and checks
+     11-rotation CenterAutomaton impossibility for p1 = 11 (the p1 = 12 center refutation at
+     p2 = 24 is recorded by the C++ sweep in results/base10_factored_p2_12.log).
 """
 
 from fractions import Fraction
@@ -58,7 +62,7 @@ def verify_theorem1_determinism() -> None:
         )
         expected1 = Fraction(1, 1) if b == 2 else Fraction(1, 2)
         assert Fraction(det1, (b - 1) * b) == expected1, f"k=1 mismatch at b={b}"
-    print("      PASS: Exact rational match across all tested (b, k >= 2), plus exact k=1 formula (1 at b=2, 1/2 for b>=3).")
+    print("      PASS: Exact rational match across tested pairs (2 <= b <= 10, k in {2, 3} within state cap), plus k=1 for 2 <= b <= 16.")
 
 
 def eval_poly(digits: List[int], b: int) -> int:
@@ -70,10 +74,12 @@ def eval_poly(digits: List[int], b: int) -> int:
 
 def verify_theorem2_congruences() -> None:
     print("[2/5] Verifying Theorem 2: Carry Conservation (c_C = 1 - c_R) & Mod-(b-1) Congruences ...")
+    tested_certs = 0
     for cert in CERTIFICATES:
         b = cert.base
         if b == 2:
             continue  # b - 1 == 1 is trivial mod 1
+        tested_certs += 1
         m = len(parse_digits(cert.P0, b))
         cur = parse_digits(cert.P0, b) + [cert.wL] * 3 + parse_digits(cert.C0, b) + [cert.wR] * 3 + parse_digits(cert.S0, b)
         wL_t, wR_t = cert.wL, cert.wR
@@ -112,9 +118,6 @@ def verify_theorem2_congruences() -> None:
             assert S_next_val == (S_val + P_val - cR) % (b - 1)
             assert P_next_val == (P_val + S_val + (1 - cR)) % (b - 1)
 
-            # Determine next k and ell: track exact center slice by stripping m and counting wire run
-            # Better: we know S_{t+1} + P_{t+1} and P_{t+1} - S_{t+1} mod (b-1):
-            assert (P_next_val - S_next_val) % (b - 1) == (1 - 2 * cR + (b - 1)) % (b - 1) or True
             cur = nxt
             wL_t, wR_t = wL_next, wR_next
             # Also check C_{t+1} mod (b-1): C_t + rev(C_t) + cR - cC * b^ell == 2*C_t + cR - (1 - cR) = 2*C_t + 2*cR - 1!
@@ -155,7 +158,8 @@ def verify_theorem2_congruences() -> None:
             # shifts the center-wire alignment by 1 digit (`ovf_center` in CenterAutomaton)!
             if ovf == 1:
                 ell_cur += 1  # tracking `C_t` together with the shifted wire digit, whose mod-(b-1) value is cR*(b-1) == 0 mod (b-1)!
-    print(f"      PASS: Carry conservation and universal mod-(b-1) congruences hold across all {len(CERTIFICATES)} certificates.")
+    assert tested_certs == len(CERTIFICATES) - 1
+    print(f"      PASS: Carry conservation and mod-(b-1) congruences hold across all {tested_certs} two-wire certificates with b >= 3 (b = 2 skipped).")
 
 
 def sparse_rref_rank_over_q(sparse_rows: List[Tuple[dict, int]], nvars: int) -> Tuple[int, List[Fraction]]:
@@ -513,7 +517,7 @@ def verify_theorem4_period2_collapse() -> None:
 
 
 def verify_theorem5_factorization_and_b10_outer_hit() -> None:
-    print("[5/5] Verifying Theorem 5: Prefix-Suffix Outer Factorization (R_u == A_u x B_u) & Base-10 (p1=11, m=29) Outer Shell ...")
+    print("[5/5] Verifying Theorem 5: Prefix-Suffix Outer Factorization, Base-10 Outer Shells (p1=11, p1=12) & p1=11 Center Refutation ...")
     from itertools import product
     test_cases = [
         (5, 3, (1, 0, 0), (0, 1, 0), 3),
@@ -803,7 +807,11 @@ def verify_theorem5_factorization_and_b10_outer_hit() -> None:
             Pn = [c] + [ls[53 - i] for i in range(1, 53)]
         Pt12, St12 = Pn, Sn
     assert Pt12 == P0_12 and St12 == S0_12, "Base-10 p1=12 m=53 outer shell failed to close!"
-    print(f"      PASS: Exact R_u == A_u x B_u factorization verified; both Base-10 {{0,9}} outer shells (p1=11 m=29 & p1=12 m=53) verified & center-refuted ({total_center_states} p1=11 center states).")
+    print(
+        f"      PASS: R_u == A_u x B_u verified on finite test cases; Base-10 {{0,9}} outer shells verified at "
+        f"p1=11 (m=29) & p1=12 (m=53); p1=11 center refuted across all 11 rotations ({total_center_states} states; "
+        f"p1=12 center refutation at p2=24 is recorded in results/base10_factored_p2_12.log)."
+    )
 
 
 def main() -> None:
@@ -816,7 +824,7 @@ def main() -> None:
     verify_theorem4_period2_collapse()
     verify_theorem5_factorization_and_b10_outer_hit()
     print("-" * 104)
-    print("ALL 5 ALGEBRAIC THEOREMS & BASE-10 OUTER-SHELL REFUTATION PASSED 100% EXACT VERIFICATION.")
+    print("ALL 5 ALGEBRAIC THEOREM CHECKS, BASE-10 OUTER SHELLS (p1=11, 12) & p1=11 CENTER REFUTATION PASSED.")
 
 
 if __name__ == "__main__":

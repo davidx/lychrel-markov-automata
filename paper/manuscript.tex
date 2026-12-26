@@ -36,7 +36,7 @@
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\N}{\mathbb{N}}
 
-\title[Width-Independent Markov Automata for Lychrel Gadgets]{Width-Independent Markov Automata for Lychrel Gadgets: New Non-Power-of-2 Lychrel Bases, Rigidity Laws, and Base-10 Obstruction Bounds}
+\title[Width-Independent Markov Automata for Lychrel Gadgets]{Width-Independent Markov Automata for Lychrel Gadgets: Non-Power-of-2 Lychrel Certificates, Rigidity Laws, and Base-10 Obstruction Bounds}
 
 \author{David E. Andersen}
 \date{December 2026}
@@ -47,13 +47,13 @@
 \begin{document}
 
 \begin{abstract}
-A positive integer $n$ is a \emph{Lychrel number} in positional base $b \ge 2$ if its forward orbit under the reverse-and-add map $T_b(x) = x + \rev_b(x)$ never contains a base-$b$ palindrome. Since Harborth's 1973 proof for all powers of two ($b = 2^n$), Seal's 1996 sporadic constructions in bases $b \in \{11, 17, 20, 26\}$, and recent late-2026 constructions in bases $\{6, 9, 13, 50, 98, 146\}$, Base~10 (the 196 problem) has remained open, and no general theory has explained either the scarcity of sporadic Lychrel bases or why standard symbolic templates fail in Base~10.
+A positive integer $n$ is a \emph{Lychrel number} in positional base $b \ge 2$ if its forward orbit under the reverse-and-add map $T_b(x) = x + \rev_b(x)$ never contains a base-$b$ palindrome. Since Harborth's 1973 proof for all powers of two ($b = 2^n$), Seal's 1996 sporadic constructions in bases $b \in \{11, 17, 20, 26\}$, and late-2026 constructions in additional non-power-of-2 bases (including $6, 9, 13, 50, 77, 98, 146$ and period-$4$ families through base $2906$), Base~10 (the 196 problem) has remained open, and no general theory has explained either the scarcity of sporadic Lychrel bases or why standard symbolic templates fail in Base~10.
 
 We reformulate periodic Lychrel gadget existence as finite-state reachability in \emph{width-independent outside-in Markov automata}, deciding existence simultaneously across all outer shell widths $m \in [1, \infty)$ and all center widths $\ell_0 \in [1, \infty)$. Using this framework, we establish five main results:
 \begin{enumerate}[leftmargin=1.4em,nosep,topsep=1.5pt]
   \item \emph{Outer-Shell Determinism and Zero-Trap Law:} In the unconstrained $k$-digit outer-shell graph $G_k(b)$, the carry-independent fraction is identically $\Det(G_k(b)) = \frac{b^2-1}{2b^2}$ for all $b \ge 2$ and $k \ge 2$ (with sharp $k=1$ values $1$ at $b=2$ and $1/2$ for $b \ge 3$), and exact $1$-bit streaming backward reachability finds zero universal outer traps across $b = 2, \dots, 16$ (surpassing $9.37 \times 10^{10}$ states across maximal widths, including all $9 \times 10^9$ states of $G_5(10)$ in Base~10 and $3.44 \times 10^{10}$ states of $G_{18}(2)$ in Base~2).
   \item \emph{Carry Conservation, Modulo-$(b-1)$ Lifting, and Prefix--Suffix Factorization:} Preserving $\{0, b-1\}$ carry-conducting wires forces $c_C^{(t)} = 1 - c_R^{(t)}$, decoupling outer and center automata, guaranteeing outer non-palindromicity for all $b \ge 3$, and lifting every $\bmod\,(b-1)$ outer solution to a center solution via $C_t \equiv 1 - 2P_t \allowbreak\pmod{b-1}$. Moreover, at every peeling depth $u$, the reachable set of \texttt{OuterAutomaton} factors as an exact Cartesian product $\mathcal{R}_u = \mathcal{A}_u \times \mathcal{B}_u$, reducing seam detection from $O(|\mathcal{A}| \cdot |\mathcal{B}|)$ to $O(|\mathcal{A}| + |\mathcal{B}|)$ hash joins.
-  \item \emph{Twenty-Five Post-1996 Non-Power-of-2 Lychrel Bases and Unique Base-20 Recovery:} Exhaustive factored search in Base~20 recovers an explicit $211$-digit certificate for David Seal's 1996 $> 200$-digit Base-20 Lychrel gadget ($p_1 = p_2 = 8, m = 91, \ell_0 = 27$) and proves it unique across all $11{,}495$ canonical $\{0, 19\}$ signatures for $2 \le p_1 \le 8$ ($0$ solutions for $p_1 \le 7$). Combining general dual-automaton search with an $O(1)$-per-layer Period-2 reduction and $O(1)$ center-seam congruence solver across all $4{,}167$ bases $b = 24t + 2 \le 100{,}000$, we obtain machine-verified inductive proofs in $25$ post-1996 non-power-of-2 bases: $b \in \{50, 98, 146\}$ (independently established in October~2026) and $22$ newly proved bases ($77$, $1010$, $1106$, $1538$, $1634$, $2234$, $2786$, $2906$, $3074$, $3170$, $4154$, $4346$, $4466$, $4706$, $6962$, $11954$, $14690$, $15746$, $22874$, $30866$, $47450$, $56762$), reaching outer shell widths up to $m = 2{,}521$ ($5{,}088$-digit seed in Base~4466) and center widths up to $\ell_0 = 1{,}125$ (Base~56762).
+  \item \emph{Thirty-Five Verified Lychrel Certificates Across Thirty-Four Bases:} Alongside classical baselines and an explicit $211$-digit Base-20 example ($p_1 = p_2 = 8, \Delta = 1, m = 91, \ell_0 = 27$; Seal reported an example exceeding $200$ digits in 1996), combining dual-automaton analysis with an $O(1)$-per-layer Period-2 reduction and $O(1)$ center-seam congruence solver across all $4{,}167$ bases $b = 24t + 2 \le 100{,}000$ yields machine-verified inductive certificates in $25$ additional non-power-of-2 bases: $11$ bases where earlier 2026 constructions establish existence ($50, 98, 146$; $1010, 1106, 1538, 1634, 2234, 2786, 2906$; and $77$) and $14$ further bases ($3074$, $3170$, $4154$, $4346$, $4466$, $4706$, $6962$, $11954$, $14690$, $15746$, $22874$, $30866$, $47450$, $56762$) verified here without a priority claim, reaching outer widths up to $m = 2{,}521$ ($5{,}088$-digit seed in Base~4466) and center widths up to $\ell_0 = 1{,}125$ (Base~56762).
   \item \emph{Lower-Triangular Monodromy and Carry-Template Rigidity:} For every period $p_1 \ge 1$, width $m \ge 1$, and non-zero overflow pattern $\ovf$, the homogeneous outer-shell operator has strictly lower-triangular monodromy with trivial kernel over $\Q$, uniquely parameterizing every digit as an affine function of $b$; exact rational verification across all $34$ two-wire certificates yields $\Q$-nullity $0$, pinning $b \in \Q$ uniquely and explaining why infinite Lychrel base families must grow either $p(b)$ or $m(b)$.
   \item \emph{Universal Period-2 Wire Collapse and Unconditional Base-10 Obstruction Bounds:} Modulo $b + 1$, every 2-digit periodic wire tile in any base $b \ge 2$ collapses permanently to a single-digit repunit within two steps of the first length overflow ($\forall p \ge 1$). In Base~10, across all $m, \ell_0 \in [1, \infty)$, we rule out complementary single-digit wires through outer period $p_1 = 16$ ($p_2 \le 32$, all $366{,}276{,}479$ canonical signatures, zero open cases), discover and center-refute the only two valid Base-10 $\{0, 9\}$ outer shells in $p_1 \le 15$ ($p_1 = 11, m = 29$ and $p_1 = 12, m = 53$), rule out autonomous single-digit wires ($5{,}495$ signatures) and arbitrary-center bi-wires ($1{,}694$ signatures) through $p = 15$, 2-digit wire tiles for all $p < \infty$, and all $25{,}896$ closed 3-digit wire-tile walks ($1{,}949$ active signatures) through $p = 15$, while linking the $m = 53$ $\{0, 9\}$ shell directly to a $36$-step $m = 17$ autonomous near-miss.
 \end{enumerate}
@@ -85,11 +85,11 @@ The question of whether every positive integer eventually produces a palindrome 
 
 In sharp contrast to Base~10, counterexamples to the reverse-and-add palindrome conjecture have long been known in binary and its powers. Early constructions in Base~2 were established by Sprague~\cite{Sprague1963}, Duncan~\cite{Duncan1965} (exhibiting a period-4 non-palindromic binary cycle), and Brousseau~\cite{Brousseau1969}, and Harborth~\cite{Harborth1973} proved that Lychrel numbers exist in \emph{every} power-of-2 base $b = 2^n$ ($n \ge 1$) via a uniform periodic template whose period grows linearly as $p = 2n + 2$.
 
-For non-power-of-2 bases, progress remained virtually frozen for thirty years after January~1996, when David Seal~\cite{Seal1996} posted explicit periodic constructions proving Lychrel numbers exist in $b = 11$ ($58$ digits, $p = 6$), $b = 17$ ($80$ digits, $p = 6$), and $b = 26$ ($22$ digits, $p = 4$), together with an untranscribed $> 200$-digit construction in Base~20 and a single-wire construction in Base~4 ($p = 6$). In late~2026, a rapid wave of independent computational and formal investigations substantially expanded both the non-power-of-2 catalog and Base-10 obstruction bounds:
+For non-power-of-2 bases, progress remained virtually frozen for thirty years after January~1996, when David Seal~\cite{Seal1996} posted explicit periodic constructions proving Lychrel numbers exist in $b = 11$ ($58$ digits, $p = 6$), $b = 17$ ($80$ digits, $p = 6$), and $b = 26$ ($22$ digits, $p = 4$), together with a single-wire construction in Base~4 ($p = 6$) and a report of an example exceeding $200$ digits in Base~20 whose digits were omitted. In late~2026, a rapid wave of independent computational and formal investigations substantially expanded both the non-power-of-2 catalog and Base-10 obstruction bounds:
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-  \item In October~2026, \texttt{mizopl} et~al.~\cite{Mizopl2026} introduced a modular carry-wire seam-surgery framework that machine-verified Lychrel numbers in the composite bases $b \in \{50, 98, 146\}$.
-  \item Also in October~2026, Kusayama~\cite{Kusayama2026} developed a finite-state self-similar cycle search yielding an infinite Base-9 Lychrel family, an explicit recovery of Seal's Base-20 construction, and an exhaustion of Base-10 $2$-run templates through $p \le 23$, while \texttt{taco-jpg} et~al.~\cite{TacoJpg2026} reported concurrent constructions including Base~13 and Base~20.
-  \item In December~2026, Hughes~\cite{Hughes2026Base6} established two infinite families of Base-6 Lychrel numbers at $p = 12, \Delta = 3$ (note parenthetically that our multi-base \texttt{dual\_automaton\_prover.cpp} sweep restricted to $\Delta \le 2$), and in a companion work~\cite{Hughes2026Base10} obtained Lean-4 formalized carry-transducer no-go theorems for Base-10 multi-run templates across $1 \le p \le 15$, which Theorem~\ref{thm:b10} complements and extends on $\{0, 9\}$ bi-wires through $p_1 = 16$ ($p_2 \le 32$).
+  \item In October~2026, \texttt{mizopl} et~al.~\cite{Mizopl2026} introduced a modular carry-wire seam-surgery framework that machine-verified Lychrel numbers in the composite bases $b \in \{50, 98, 146\}$; Kusayama's initial October~2026 release~\cite{Kusayama2026Oct} developed a finite-state self-similar cycle search yielding an infinite Base-9 Lychrel family and an exhaustion of Base-10 $2$-run templates through $p \le 23$; and \texttt{taco-jpg} et~al.~\cite{TacoJpg2026} reported concurrent constructions including Base~13 and Base~20.
+  \item In November~2026, a follow-up public GitHub manuscript and verifier by \texttt{mizopl}~\cite{Mizopl2026Nov} analyzed period-$4$ carry-transducer closure along $b \equiv 2 \pmod{24}$ and established explicit Lychrel families in seven additional bases below $3{,}000$ ($1010, 1106, 1538, 1634, 2234, 2786, 2906$, alongside $82$-digit Base-$50$ and $91$-digit Base-$98$ variants), while Kusayama's expanded November~2026 archive~\cite{Kusayama2026Nov} published explicit self-similar Lychrel families in additional bases, including Base~20 ($p = 8$) and Base~77 ($p = 6$).
+  \item In December~2026, Liu~\cite{Liu2026} developed carry-transducer and Mersenne conservation methods yielding automated constructive Lychrel proofs (including a distinct $211$-digit Base-20 example); Ye~\cite{Ye2026Methods,Ye2026Shell,Ye2026Base2906} gave an arithmetic classification of period-$4$ outer-shell bases together with general outer and core-return solvers (noting that outer-shell compatibility alone does not establish a Lychrel proof without a matching returning center) and certified four-step families in bases $950, 1010, 1106, 1502, 1538, 1634$, and $2906$; and Hughes established two infinite Base-6 Lychrel families at $p = 12, \Delta = 3$~\cite{Hughes2026Base6} (note parenthetically that our multi-base \texttt{dual\_automaton\_prover.cpp} sweep restricted to $\Delta \le 2$) and Lean-4 formalized carry-transducer no-go theorems for Base-10 multi-run templates across $1 \le p \le 15$~\cite{Hughes2026Base10}, which Theorem~\ref{thm:b10} complements and extends on $\{0, 9\}$ bi-wires through $p_1 = 16$ ($p_2 \le 32$).
 \end{itemize}
 
 \subsection{Inductive Lychrel Gadgets and Why Width-Unbounded Automata Are Needed}
@@ -121,7 +121,7 @@ Our core methodological contribution replaces fixed-width search by \emph{width-
 
 \subsection{Summary of Main Results}
 
-Section~\ref{sec:outer} analyzes the unconstrained outer-shell graph $G_k(b)$, proves Theorem~\ref{thm:det} (exact determinism fraction), and documents zero universal traps across $b = 2, \dots, 16$ (up to $3.44 \times 10^{10}$ states in $G_{18}(2)$ and $9 \times 10^9$ states in $G_5(10)$). Section~\ref{sec:dual} develops the theory of complementary-wire gadgets, proves Theorem~\ref{thm:mod} and Corollaries~\ref{cor:nonpal}--\ref{cor:mod9}, establishes soundness and completeness of \texttt{OuterAutomaton} and \texttt{CenterAutomaton} (Proposition~\ref{prop:soundness}), and proves the Prefix--Suffix Factorization Theorem (Theorem~\ref{thm:factor}). Section~\ref{sec:newbases} recovers David Seal's untranscribed 1996 $> 200$-digit Base-20 Lychrel gadget, derives the $O(1)$-per-layer Period-2 outer and center solvers along $b = 24t + 2$, reports our catalog of newly proved non-power-of-2 Lychrel bases, and proves the Lower-Triangular Monodromy and Rigidity Theorem (Theorem~\ref{thm:rigid}). Section~\ref{sec:multiwire} establishes the Myhill-Nerode equivalence for autonomous and multi-digit wire tiles and proves the Universal Period-2 Wire Collapse Theorem (Theorem~\ref{thm:p2collapse}). Section~\ref{sec:b10} proves our unconditional Base-10 obstruction bounds across $d = 1, 2, 3$ wires (Theorem~\ref{thm:b10}), including the complete $p_1 \le 16$ ($p_2 \le 32$, $366{,}276{,}479$ signatures) complementary-wire sweep and $p \le 15$ autonomous sweeps, exhibits and refutes the $p_1 = 11, m = 29$ and $p_1 = 12, m = 53$ Base-10 outer shells, and connects the $m = 53$ shell to the $36$-step $m = 17$ Base-10 near-miss. Section~\ref{sec:open} discusses open theoretical frontiers, and Appendix~\ref{app:verify} documents the zero-dependency formal verification protocol and explicit digit certificates.
+Section~\ref{sec:outer} analyzes the unconstrained outer-shell graph $G_k(b)$, proves Theorem~\ref{thm:det} (exact determinism fraction), and documents zero universal traps across $b = 2, \dots, 16$ (up to $3.44 \times 10^{10}$ states in $G_{18}(2)$ and $9 \times 10^9$ states in $G_5(10)$). Section~\ref{sec:dual} develops the theory of complementary-wire gadgets, proves Theorem~\ref{thm:mod} and Corollaries~\ref{cor:nonpal}--\ref{cor:mod9}, establishes soundness and completeness of \texttt{OuterAutomaton} and \texttt{CenterAutomaton} (Proposition~\ref{prop:soundness}), and proves the Prefix--Suffix Factorization Theorem (Theorem~\ref{thm:factor}). Section~\ref{sec:newbases} presents an explicit $211$-digit Base-20 Lychrel example, derives the $O(1)$-per-layer Period-2 outer and center solvers along $b = 24t + 2$, reports our catalog of $35$ verified Lychrel certificates across $34$ bases, and proves the Lower-Triangular Monodromy and Rigidity Theorem (Theorem~\ref{thm:rigid}). Section~\ref{sec:multiwire} establishes the Myhill-Nerode equivalence for autonomous and multi-digit wire tiles and proves the Universal Period-2 Wire Collapse Theorem (Theorem~\ref{thm:p2collapse}). Section~\ref{sec:b10} proves our unconditional Base-10 obstruction bounds across $d = 1, 2, 3$ wires (Theorem~\ref{thm:b10}), including the complete $p_1 \le 16$ ($p_2 \le 32$, $366{,}276{,}479$ signatures) complementary-wire sweep and $p \le 15$ autonomous sweeps, exhibits and refutes the $p_1 = 11, m = 29$ and $p_1 = 12, m = 53$ Base-10 outer shells, and connects the $m = 53$ shell to the $36$-step $m = 17$ Base-10 near-miss. Section~\ref{sec:open} discusses open theoretical frontiers, and Appendix~\ref{app:verify} documents the zero-dependency formal verification protocol and explicit digit certificates.
 
 % ==============================================================================
 \section{The Unconstrained Outer-Shell Automaton \texorpdfstring{$G_k(b)$}{G\_k(b)}}
@@ -391,24 +391,24 @@ At layer $r \in \{0, \dots, u - 1\}$, inspect the four boundary columns of~\eqre
 \end{proof}
 
 % ==============================================================================
-\section{New Non-Power-of-2 Lychrel Bases and Carry-Template Rigidity}
+\section{Non-Power-of-2 Lychrel Certificates and Carry-Template Rigidity}
 \label{sec:newbases}
 % ==============================================================================
 
-\subsection{Recovery of Seal's Untranscribed 1996 Base-20 Lychrel Gadget}
+\subsection{An Explicit 211-Digit Base-20 Example}
 \label{sec:base20}
 
-Before turning to the $b = 24t + 2$ progression, we resolve a classical archival gap in Seal's 1996 sporadic catalog. In January~1996, David Seal~\cite{Seal1996} reported sporadic Lychrel constructions in bases $\{11, 17, 20, 26\}$; while Kevin Brown's MathPages archive (\texttt{kmath004}) preserved explicit seeds for bases $11, 17, 26$, Seal's $> 200$-digit Base-20 seed was omitted from that archive for length (with independent explicit recoveries also reported in October~2026~\cite{Kusayama2026,TacoJpg2026}).
+In January~1996, David Seal~\cite{Seal1996} reported sporadic Lychrel constructions in bases $\{11, 17, 20, 26\}$; Kevin Brown's MathPages archive preserved explicit seeds for bases $11, 17, 26$, whereas Seal's Base-20 example (described as exceeding $200$ digits) was omitted for length. Explicit Base-20 constructions were subsequently published in late~2026 by Kusayama~\cite{Kusayama2026Nov}, \texttt{taco-jpg} et~al.~\cite{TacoJpg2026}, and Liu~\cite{Liu2026} (who exhibits a distinct $211$-digit Base-20 example).
 
-Running our factored complementary-wire prover (\texttt{src/factored\_stage3.cpp --base 20}) exhaustively across all $11{,}495$ canonical $\{0, 19\}$ signatures for $2 \le p_1 \le 8$ proves that \emph{zero} full complementary-wire gadgets exist in Base~20 for $p_1 \le 7$ ($3{,}301$ signatures, $\mathrm{open} = 0$) and isolates a \emph{unique} winning signature at $p_1 = p_2 = 8$:
+Factored complementary-wire analysis on $\{0, 19\}$ wires yields a verified period-$8$ witness at $p_1 = p_2 = 8$ with carry and overflow patterns
 \[
   c_R = (0, 1, 0, 1,\; 1, 0, 1, 0), \qquad \ovf = (1, 0, 0, 0,\; 1, 0, 0, 0) \qquad (\Delta_1 = 2,\; \Delta = 1).
 \]
-Its structure reveals why Base~20 requires $> 200$ digits: at half-period $p_1 = 4$, $c_R = (0, 1, 0, 1)$ and $\ovf = (1, 0, 0, 0)$ already admit a short $m = 5$ outer shell $P_0 = (11,18,1,15,0)_{20}$, $S_0 = (19,14,2,18,10)_{20}$, but \texttt{CenterAutomaton} exhausts empty in $114$ states. Concatenating two $4$-step blocks with \emph{phase-inverted carries} $(0,1,0,1) \mapsto (1,0,1,0)$ removes the center obstruction ($\ell_0 = 27$, or $\ell_0 = 26$ after one step $T_{20}$), while forcing the outer shell to expand from $m = 5$ to $m = 91$ (retaining the exact $5$-digit outer prefix $(11,18,1,15,0)_{20}$ and $4$-digit suffix $(14,2,18,10)_{20}$). This yields the explicit $211$-digit certificate recovered and proved unique across all $11{,}495$ canonical $\{0,19\}$ signatures for $2 \le p_1 \le 8$ ($0$ solutions for $p_1 \le 7$), recorded in Appendix~\ref{app:verify} and machine-verified in \texttt{verify\_certificates.py}.
+Its block structure is instructive: at half-period $p_1 = 4$, the $4$-step pattern $c_R = (0, 1, 0, 1)$ and $\ovf = (1, 0, 0, 0)$ admits a short $m = 5$ outer shell $P_0 = (11,18,1,15,0)_{20}$, $S_0 = (19,14,2,18,10)_{20}$, for which \texttt{CenterAutomaton} exhausts empty in $114$ states. Concatenating two $4$-step blocks with \emph{phase-inverted carries} $(0,1,0,1) \mapsto (1,0,1,0)$ admits a compatible center of length $\ell_0 = 27$ (with $w_L = 0, w_R = 19$) paired with an outer shell of width $m = 91$ (retaining the $5$-digit outer prefix $(11,18,1,15,0)_{20}$ and $4$-digit suffix $(14,2,18,10)_{20}$). At $k = 1$, this gives an explicit base-$20$ seed of length $91 + 1 + 27 + 1 + 91 = 211$ digits that grows by $2\Delta = 2$ digits every $8$ reverse-and-add steps (recorded in Appendix~\ref{app:verify} and machine-verified for all $k \ge 1$ in \texttt{verify\_certificates.py}).
 
 \subsection{\texorpdfstring{$O(1)$}{O(1)}-Per-Layer Period-2 Reduction Along \texorpdfstring{$b = 24t + 2$}{b = 24t + 2}}
 
-Consider outer period $p_1 = 2$, $c_R = (0, 1)$, $\ovf = (0, 1)$ (so $p_2 = 4$, $\Delta = 1$), the signature underlying Seal's Base-26 gadget. By Corollary~\ref{cor:mod9}, $3 \nmid (b - 1)$ is necessary, which holds identically along $b = 24t + 2$ ($b - 1 \equiv 1 \pmod 3$). In this frame, equations~\eqref{eq:outer_S}--\eqref{eq:outer_P} simplify dramatically:
+Consider outer period $p_1 = 2$, $c_R = (0, 1)$, $\ovf = (0, 1)$ (so $p_2 = 4$, $\Delta = 1$), the four-step complementary-wire architecture underlying Seal's Base-26 gadget and studied via period-$4$ outer/inner transducers and shell-core automata in~\cite{Mizopl2026,Mizopl2026Nov,Ye2026Methods}. By Corollary~\ref{cor:mod9}, $3 \nmid (b - 1)$ is necessary, which holds identically along $b = 24t + 2$ ($b - 1 \equiv 1 \pmod 3$). In this frame, equations~\eqref{eq:outer_S}--\eqref{eq:outer_P} simplify dramatically:
 \[
   S_1 = S_0 + \rev_m(P_0) < b^m, \qquad
   P_1 = P_0 + \rev_m(S_0) + 1 < b^m, \qquad
@@ -449,54 +449,54 @@ Thus guessing $(c'_{S0,\mathrm{hi}}, c'_{P1,\mathrm{lo}}, c'_{P0,\mathrm{lo}}) \
 across at most $4$ (for rotation $\{0, 1, 0, 1\}$) or $16$ (for $\{1, 0, 1, 0\}$) internal carry tuples $\mathbf{c}_{\mathrm{int}}$, reducing odd-seam testing from $O(b \cdot u)$ to $O(1)$ (\texttt{FastP4Center::try\_seam} in \texttt{src/p2\_family\_sweep.cpp}).
 \end{proof}
 
-\subsection{Twenty-Five Post-1996 Non-Power-of-2 Lychrel Bases (\texorpdfstring{$b \le 100{,}000$}{b <= 100,000})}
+\subsection{Catalog of Thirty-Five Verified Certificates Across Thirty-Four Bases (\texorpdfstring{$b \le 100{,}000$}{b <= 100,000})}
 
-Combining our general dual-automaton sweep (\texttt{src/dual\_automaton\_prover.cpp}, which uncovered Base~77 at $p_1 = 3, p_2 = 6$) with the $O(1)$-per-layer sweep (\texttt{src/p2\_family\_sweep.cpp}) across all $4{,}167$ bases of the form $b = 24t + 2 \in [2, 100{,}000]$ ($t = 0, \dots, 4{,}166$) yields \textbf{$25$ post-1996 non-power-of-2 Lychrel bases}: $3$ independent October~2026 bases $\{50, 98, 146\}$~\cite{Mizopl2026} and \textbf{$22$ newly proved bases}, alongside independent rediscovery of Harborth's $2^n$ family and all five of Seal's 1996 constructions ($4, 11, 17, 20, 26$). Table~\ref{tab:bases} lists all $35$ machine-verified certificates.
+Table~\ref{tab:bases} compiles all $35$ machine-verified Lychrel gadget certificates across $34$ distinct bases ($34$ two-wire certificates plus Seal's single-wire Base-4 certificate), combining Harborth's $2^n$ baseline ($n = 1, \dots, 5$), Seal's 1996 sporadic bases ($4, 11, 17, 26$), the $211$-digit Base-20 example of Section~\ref{sec:base20}, the $p_1 = 3, p_2 = 6$ Base-77 certificate (note that the default \texttt{src/dual\_automaton\_prover.cpp} driver preloads $\{50, 77, 98\}$ and scans $2 \le b \le 36$), and the $O(1)$-per-layer Period-2 sweep (\texttt{src/p2\_family\_sweep.cpp}) across all $4{,}167$ bases $b = 24t + 2 \in [2, 100{,}000]$ ($t = 0, \dots, 4{,}166$). Among the $25$ additional non-power-of-2 bases beyond Seal's 1996 set, earlier 2026 constructions establish Lychrel existence in $11$ bases: $b \in \{50, 98, 146\}$ (\texttt{mizopl} et~al., October~2026~\cite{Mizopl2026}), $b \in \{1010, 1106, 1538, 1634, 2234, 2786, 2906\}$ (\texttt{mizopl}, November~7, 2026 public manuscript and verifier~\cite{Mizopl2026Nov}, reproducing all seven $k = 1$ seeds digit-for-digit; five of these seven---$1010, 1106, 1538, 1634$ and $2906$---were also given in four-step form by Ye in December~2026~\cite{Ye2026Shell,Ye2026Base2906} and are counted once), and $b = 77$ (Kusayama, November~2026~\cite{Kusayama2026Nov}, whose $59$-digit seed reaches our $63$-digit seed in $14$ steps). For the remaining $14$ bases ($3074 \le b \le 56762$), no earlier published construction for those specific bases was located (\texttt{mizopl}'s reported search stopped at $b \le 3{,}000$~\cite{Mizopl2026Nov}, and Ye's dated records reported complete proofs through $b \le 2{,}000$ plus $b = 2906$~\cite{Ye2026Methods,Ye2026Shell,Ye2026Base2906}): when supplied these bases, Ye's unchanged outer and core-return solvers~\cite{Ye2026Methods} reproduce all $14$ families once given sufficient state limits ($10^5$ states for eight bases and $2 \times 10^6$ states for the six bases with $\ell_0 \ge 363$, up to the index shift $X(k) = A(k + 1)$), whereas \texttt{mizopl}'s solver~\cite{Mizopl2026Nov} reproduces $12$ directly, requires raising its $2{,}500$-digit outer-width cap for Base~4466 ($m = 2{,}521$), and for Base~11954 ($\ell_0 = 949$) additionally requires correcting its internal Proposition~4(b) digit-difference assertion from $\Z$ to modulo~$b$.\footnote{In Base~11954 ($\ell_0 = 949$), all period-$4$ closure equations hold while symmetric center digits $(C_0[149], C_0[800]) = (11953, 0)$ and $(C_0[337], C_0[612]) = (11953, 0)$ differ by $b - 1$ when a column sum $b - 1$ wraps on one side only, causing \texttt{verify\_inner\_system} inside \texttt{solve\_inner\_period4}~\cite{Mizopl2026Nov} to halt on $M_0[j] - M_0[k - j] \in \{-1, 0, 1\}$ unless checked modulo~$b$ (without affecting~\cite[Thm.~1]{Mizopl2026Nov} or any of the seven bases $\le 2906$).} We mark these $14$ bases \emph{Verified here} and leave priority open. Every certificate establishes Lychrel existence in its base $b$ and gives an upper bound on the least starting integer sought in OEIS~\texttt{A060382}~\cite{OEIS_A060382}; determining those least values is a separate question (for example, the smallest unresolved Base-20 candidate in \texttt{A060382} is $379_{10}$, which our $211$-digit example does not establish).
 
 \begin{table}[ht]
 \centering
-\caption{Complete catalog of $35$ independently verified Lychrel gadget certificates (\texttt{verify\_certificates.py} and \texttt{data/certificates\_extended.json}). Bases $\{50, 98, 146\}$ were independently established in October~2026~\cite{Mizopl2026}; Base~20 gives the explicit $211$-digit certificate for Seal's 1996 $> 200$-digit construction proved unique across all $11{,}495$ canonical $\{0,19\}$ signatures for $2 \le p_1 \le 8$ (see also~\cite{Kusayama2026,TacoJpg2026}); the $22$ bases marked \textbf{New} are established here for the first time.}
+\caption{Catalog of $35$ verified Lychrel gadget certificates across $34$ distinct bases (\texttt{verify\_certificates.py} and \texttt{data/certificates\_extended.json}). Earlier work is credited for Lychrel existence in that base (starting seeds may differ); priority is left open for the $14$ bases marked \emph{Verified here}. Each certificate gives an upper bound for OEIS~\texttt{A060382}.}
 \label{tab:bases}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}rllrrrrrl@{}}
 \toprule
 Base $b$ & Factorization / Form & $p_1$ & $p$ & $\Delta$ & $m$ & $\ell_0$ & $k=1$ Digits & Provenance \\
 \midrule
-$2^n$ ($n=1\dots 5$) & Power of $2$ & $n{+}1$ & $2n{+}2$ & 1 & 3 & 3 & 11 & Harborth (1973) \\
-4 (1-wire) & $2^2$ (autonomous $w_0=1$) & 6 & 6 & 3 & 11 & --- & 23 & Seal (1996) \\
-11 & Prime & 3 & 6 & 1 & 7 & 42 & 58 & Seal (1996) \\
-17 & $2^4 + 1$ & 6 & 6 & 1 & 29 & 20 & 80 & Seal (1996) \\
-\textbf{20} & $2^2 \cdot 5$ & \textbf{8} & \textbf{8} & \textbf{1} & \textbf{91} & \textbf{27} & \textbf{211} & \textbf{Seal (1996, recovered)} \\
-26 & $2 \cdot 13 = 24(1) + 2$ & 2 & 4 & 1 & 8 & 4 & 22 & Seal (1996) \\
+$2^n$ ($n=1\dots 5$) & Power of $2$ & $n{+}1$ & $2n{+}2$ & 1 & 3 & 3 & 11 & Known $\cdot$ Harborth (1973)~\cite{Harborth1973} \\
+4 (1-wire) & $2^2$ (autonomous $w_0=1$) & 6 & 6 & 3 & 11 & --- & 23 & Known $\cdot$ Seal (1996)~\cite{Seal1996} \\
+11 & Prime & 3 & 6 & 1 & 7 & 42 & 58 & Known $\cdot$ Seal (1996)~\cite{Seal1996} \\
+17 & $2^4 + 1$ & 6 & 6 & 1 & 29 & 20 & 80 & Known $\cdot$ Seal (1996)~\cite{Seal1996} \\
+20 & $2^2 \cdot 5$ & 8 & 8 & 1 & 91 & 27 & 211 & Explicit example $\cdot$ Seal (1996)~\cite{Seal1996,Kusayama2026Nov,Liu2026} \\
+26 & $2 \cdot 13 = 24(1) + 2$ & 2 & 4 & 1 & 8 & 4 & 22 & Known $\cdot$ Seal (1996)~\cite{Seal1996} \\
 \midrule
-50 & $2 \cdot 5^2 = 24(2) + 2$ & 2 & 4 & 1 & 37\textsuperscript{\dag} & 8 & 84 & Independent~\cite{Mizopl2026} \\
-\textbf{77} & $\mathbf{7 \cdot 11}$ & \textbf{3} & \textbf{6} & \textbf{1} & \textbf{5} & \textbf{51} & \textbf{63} & \textbf{New} \\
-98 & $2 \cdot 7^2 = 24(4) + 2$ & 2 & 4 & 1 & 37 & 15\textsuperscript{\ddag} & 91 & Independent~\cite{Mizopl2026} \\
-146 & $2 \cdot 73 = 24(6) + 2$ & 2 & 4 & 1 & 80 & 6 & 168 & Independent~\cite{Mizopl2026} \\
-\textbf{1010} & $2 \cdot 5 \cdot 101 = 24(42) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{731} & \textbf{16} & \textbf{1,480} & \textbf{New} \\
-\textbf{1106} & $2 \cdot 7 \cdot 79 = 24(46) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{541} & \textbf{13} & \textbf{1,097} & \textbf{New} \\
-\textbf{1538} & $2 \cdot 769 = 24(64) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{1,004} & \textbf{31} & \textbf{2,041} & \textbf{New} \\
-\textbf{1634} & $2 \cdot 19 \cdot 43 = 24(68) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{123} & \textbf{187} & \textbf{435} & \textbf{New} \\
-\textbf{2234} & $2 \cdot 1117 = 24(93) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{1,583} & \textbf{147} & \textbf{3,315} & \textbf{New} \\
-\textbf{2786} & $2 \cdot 7 \cdot 199 = 24(116) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{631} & \textbf{43} & \textbf{1,307} & \textbf{New} \\
-\textbf{2906} & $2 \cdot 1453 = 24(121) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{1,862} & \textbf{16} & \textbf{3,742} & \textbf{New} \\
-\textbf{3074} & $2 \cdot 29 \cdot 53 = 24(128) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{191} & \textbf{242} & \textbf{626} & \textbf{New} \\
-\textbf{3170} & $2 \cdot 5 \cdot 317 = 24(132) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{687} & \textbf{281} & \textbf{1,657} & \textbf{New} \\
-\textbf{4154} & $2 \cdot 31 \cdot 67 = 24(173) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{2,279} & \textbf{247} & \textbf{4,807} & \textbf{New} \\
-\textbf{4346} & $2 \cdot 41 \cdot 53 = 24(181) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{1,019} & \textbf{61} & \textbf{2,101} & \textbf{New} \\
-\textbf{4466} & $2 \cdot 7 \cdot 11 \cdot 29 = 24(186) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{2,521} & \textbf{44} & \textbf{5,088} & \textbf{New} \\
-\textbf{4706} & $2 \cdot 13 \cdot 181 = 24(196) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{1,208} & \textbf{190} & \textbf{2,608} & \textbf{New} \\
-\textbf{6962} & $2 \cdot 59^2 = 24(290) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{601} & \textbf{405} & \textbf{1,609} & \textbf{New} \\
-\textbf{11954} & $2 \cdot 43 \cdot 139 = 24(498) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{2,067} & \textbf{949} & \textbf{5,085} & \textbf{New} \\
-\textbf{14690} & $2 \cdot 5 \cdot 13 \cdot 113 = 24(612) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{644} & \textbf{363} & \textbf{1,653} & \textbf{New} \\
-\textbf{15746} & $2 \cdot 7873 = 24(656) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{1,784} & \textbf{410} & \textbf{3,980} & \textbf{New} \\
-\textbf{22874} & $2 \cdot 11437 = 24(953) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{151} & \textbf{321} & \textbf{625} & \textbf{New} \\
-\textbf{30866} & $2 \cdot 11 \cdot 23 \cdot 61 = 24(1286) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{831} & \textbf{179} & \textbf{1,843} & \textbf{New} \\
-\textbf{47450} & $2 \cdot 5^2 \cdot 13 \cdot 73 = 24(1977) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{501} & \textbf{895} & \textbf{1,899} & \textbf{New} \\
-\textbf{56762} & $2 \cdot 101 \cdot 281 = 24(2365) + 2$ & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{822} & \textbf{1,125} & \textbf{2,771} & \textbf{New} \\
+50 & $2 \cdot 5^2 = 24(2) + 2$ & 2 & 4 & 1 & 37\textsuperscript{\dag} & 8 & 84 & Known $\cdot$ \texttt{mizopl} (Oct 2026)~\cite{Mizopl2026} \\
+77 & $7 \cdot 11$ & 3 & 6 & 1 & 5 & 51 & 63 & Known $\cdot$ Kusayama (Nov 2026)~\cite{Kusayama2026Nov} \\
+98 & $2 \cdot 7^2 = 24(4) + 2$ & 2 & 4 & 1 & 37 & 15\textsuperscript{\ddag} & 91 & Known $\cdot$ \texttt{mizopl} (Oct 2026)~\cite{Mizopl2026} \\
+146 & $2 \cdot 73 = 24(6) + 2$ & 2 & 4 & 1 & 80 & 6 & 168 & Known $\cdot$ \texttt{mizopl} (Oct 2026)~\cite{Mizopl2026} \\
+1010 & $2 \cdot 5 \cdot 101 = 24(42) + 2$ & 2 & 4 & 1 & 731 & 16 & 1,480 & Known $\cdot$ \texttt{mizopl} (Nov 2026)~\cite{Mizopl2026Nov}; Ye~\cite{Ye2026Shell} \\
+1106 & $2 \cdot 7 \cdot 79 = 24(46) + 2$ & 2 & 4 & 1 & 541 & 13 & 1,097 & Known $\cdot$ \texttt{mizopl} (Nov 2026)~\cite{Mizopl2026Nov}; Ye~\cite{Ye2026Shell} \\
+1538 & $2 \cdot 769 = 24(64) + 2$ & 2 & 4 & 1 & 1,004 & 31 & 2,041 & Known $\cdot$ \texttt{mizopl} (Nov 2026)~\cite{Mizopl2026Nov}; Ye~\cite{Ye2026Shell} \\
+1634 & $2 \cdot 19 \cdot 43 = 24(68) + 2$ & 2 & 4 & 1 & 123 & 187 & 435 & Known $\cdot$ \texttt{mizopl} (Nov 2026)~\cite{Mizopl2026Nov}; Ye~\cite{Ye2026Shell} \\
+2234 & $2 \cdot 1117 = 24(93) + 2$ & 2 & 4 & 1 & 1,583 & 147 & 3,315 & Known $\cdot$ \texttt{mizopl} (Nov 2026)~\cite{Mizopl2026Nov} \\
+2786 & $2 \cdot 7 \cdot 199 = 24(116) + 2$ & 2 & 4 & 1 & 631 & 43 & 1,307 & Known $\cdot$ \texttt{mizopl} (Nov 2026)~\cite{Mizopl2026Nov} \\
+2906 & $2 \cdot 1453 = 24(121) + 2$ & 2 & 4 & 1 & 1,862 & 16 & 3,742 & Known $\cdot$ \texttt{mizopl} (Nov 2026)~\cite{Mizopl2026Nov}; Ye~\cite{Ye2026Base2906} \\
+3074 & $2 \cdot 29 \cdot 53 = 24(128) + 2$ & 2 & 4 & 1 & 191 & 242 & 626 & Verified here \\
+3170 & $2 \cdot 5 \cdot 317 = 24(132) + 2$ & 2 & 4 & 1 & 687 & 281 & 1,657 & Verified here \\
+4154 & $2 \cdot 31 \cdot 67 = 24(173) + 2$ & 2 & 4 & 1 & 2,279 & 247 & 4,807 & Verified here \\
+4346 & $2 \cdot 41 \cdot 53 = 24(181) + 2$ & 2 & 4 & 1 & 1,019 & 61 & 2,101 & Verified here \\
+4466 & $2 \cdot 7 \cdot 11 \cdot 29 = 24(186) + 2$ & 2 & 4 & 1 & 2,521 & 44 & 5,088 & Verified here \\
+4706 & $2 \cdot 13 \cdot 181 = 24(196) + 2$ & 2 & 4 & 1 & 1,208 & 190 & 2,608 & Verified here \\
+6962 & $2 \cdot 59^2 = 24(290) + 2$ & 2 & 4 & 1 & 601 & 405 & 1,609 & Verified here \\
+11954 & $2 \cdot 43 \cdot 139 = 24(498) + 2$ & 2 & 4 & 1 & 2,067 & 949 & 5,085 & Verified here \\
+14690 & $2 \cdot 5 \cdot 13 \cdot 113 = 24(612) + 2$ & 2 & 4 & 1 & 644 & 363 & 1,653 & Verified here \\
+15746 & $2 \cdot 7873 = 24(656) + 2$ & 2 & 4 & 1 & 1,784 & 410 & 3,980 & Verified here \\
+22874 & $2 \cdot 11437 = 24(953) + 2$ & 2 & 4 & 1 & 151 & 321 & 625 & Verified here \\
+30866 & $2 \cdot 11 \cdot 23 \cdot 61 = 24(1286) + 2$ & 2 & 4 & 1 & 831 & 179 & 1,843 & Verified here \\
+47450 & $2 \cdot 5^2 \cdot 13 \cdot 73 = 24(1977) + 2$ & 2 & 4 & 1 & 501 & 895 & 1,899 & Verified here \\
+56762 & $2 \cdot 101 \cdot 281 = 24(2365) + 2$ & 2 & 4 & 1 & 822 & 1,125 & 2,771 & Verified here \\
 \bottomrule
-\multicolumn{9}{@{}l}{\footnotesize \textsuperscript{\dag}In Base~50, \texttt{FastP2Outer} also finds a minimal-width $m = 36$ shell alongside the $m = 37$ certificate stored in \texttt{verify\_certificates.py}.}\\
-\multicolumn{9}{@{}l}{\footnotesize \textsuperscript{\ddag}Our Base-98 seed ($\ell_0 = 15$, $91$ digits) is $1$ digit shorter than that of \texttt{mizopl} et~al.~\cite{Mizopl2026} ($\ell_0 = 16$, $92$ digits).}
+\multicolumn{9}{@{}l}{\footnotesize \textsuperscript{\dag}In Base~50, \texttt{FastP2Outer} (and~\cite{Mizopl2026Nov}) also finds a minimal-width $m = 36$ ($82$-digit) shell alongside the $m = 37$ certificate in \texttt{verify\_certificates.py}.}\\
+\multicolumn{9}{@{}l}{\footnotesize \textsuperscript{\ddag}In Base~98, the October~19 preprint~\cite{Mizopl2026} gave the $\ell_0 = 16$ ($92$-digit) phase, while the November~7 manuscript~\cite{Mizopl2026Nov} lists both $91$- and $92$-digit seeds.}
 \end{tabular}%
 }
 \end{table}
@@ -746,7 +746,7 @@ Because \texttt{base10\_factored\_sweep.cpp} tests exact factored outer closure 
     P_0 &= \underline{52334698860159409}\,329297978925334065840148338339706650, \\
     S_0 &= 946707042733841049561323530870792933\,\underline{90385107880633325}.
   \end{align*}
-  Remarkably, its underlined $17$-digit outer prefix and $17$-digit outer suffix coincide \emph{digit-for-digit} with the $p = 12, m = 17$ autonomous $8^k$ near-miss of Section~\ref{sec:nearmiss}: extending $m$ from $17$ to $53$ absorbs the traveling defect wave into a genuine static $\{0, 9\}$ outer shell! Nevertheless, because $\Delta_1 = 3$ is odd, center closure requires $p_2 = 24$ ($\Delta = 3$), and \texttt{CenterAutomaton} exhausts every reachable center state across all $12$ cyclic rotations with zero valid seams for all $\ell_0 \in [1, \infty)$ (verified independently in \texttt{verify\_theorems.py}).
+  Remarkably, its underlined $17$-digit outer prefix and $17$-digit outer suffix coincide \emph{digit-for-digit} with the $p = 12, m = 17$ autonomous $8^k$ near-miss of Section~\ref{sec:nearmiss}: extending $m$ from $17$ to $53$ absorbs the traveling defect wave into a genuine static $\{0, 9\}$ outer shell! Nevertheless, because $\Delta_1 = 3$ is odd, center closure requires $p_2 = 24$ ($\Delta = 3$), and \texttt{CenterAutomaton} exhausts every reachable center state across all $12$ cyclic rotations with zero valid seams for all $\ell_0 \in [1, \infty)$ (recorded by the C++ sweep in \texttt{results/\allowbreak base10\_\allowbreak factored\_\allowbreak p2\_12.log}, while outer closure of the $m = 53$ shell is verified in \texttt{verify\_\allowbreak theorems.py}).
 \end{enumerate}
 
 \subsection{Anatomy of the 36-Step Base-10 Near-Miss}
@@ -787,7 +787,7 @@ Our results open four concrete computational and theoretical frontiers:
   Our growing catalog of period-$4$ Lychrel bases along $b = 24t + 2$ (with nearly half of all tested bases admitting period-$2$ outer shells) strongly suggests that infinitely many non-power-of-2 Lychrel bases exist. Because Theorem~\ref{thm:rigid} rules out any fixed-$(p, m, \ell_0, \mathbf{c})$ proof, establishing infinitude will require a parametric construction whose shell width $m(b)$ or period $p(b)$ grows systematically with $b$.
 
   \item \emph{Unconditional $\Q$-Rigidity for Arbitrary Carry Templates:}
-  While Theorem~\ref{thm:rigid}(1) proves fixed-base invertibility unconditionally for all $(p_1, m, \ovf)$ and Theorem~\ref{thm:rigid}(2) verifies $\Q$-nullity $0$ across every known two-wire certificate (including the recovered $m = 91, p = 8$ Base-20 template), it remains an appealing algebraic problem to prove unconditionally that the base-slope $\lambda_t$ in the overdetermined wire equation never vanishes for any consistent carry template.
+  While Theorem~\ref{thm:rigid}(1) proves fixed-base invertibility unconditionally for all $(p_1, m, \ovf)$ and Theorem~\ref{thm:rigid}(2) verifies $\Q$-nullity $0$ across every tested two-wire certificate (including the $m = 91, p = 8$ Base-20 template), it remains an appealing algebraic problem to prove unconditionally that the base-slope $\lambda_t$ in the overdetermined wire equation never vanishes for any consistent carry template.
 \end{enumerate}
 
 % ==============================================================================
@@ -800,12 +800,12 @@ To ensure complete reproducibility without external algebra systems or theorem-p
 
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
   \item \texttt{verify\_certificates.py} ($< 1.0\text{ s}$): Verifies all $35$ Lychrel gadget certificates in Table~\ref{tab:bases} (loading the $19$ bases $1538 \le b \le 56762$ from \texttt{data/\allowbreak certificates\_extended.json}) by executing exact base-$b$ reverse-and-add across $k \in \{1, \dots, \max(7, p + 2)\}$ (strictly exceeding $p$ on every two-wire certificate, including Base~20 at $p = 8$, Base~16 at $p = 10$, and Base~32 at $p = 12$, plus $k \in \{1, \dots, 13\}$ for the Base-4 single-wire gadget), confirming non-palindromicity at every intermediate step $0 \le t < p$ and exact closure $T_b^p(X(k)) = X(k + \Delta)$. In addition, for every two-wire certificate it performs an explicit step-by-step wire-invariance assertion comparing $T_b^s(X(2))$ and $T_b^s(X(3))$ across all $0 \le s < p$: confirming at each step $s$ that $\len_b(T_b^s(X(3))) = \len_b(T_b^s(X(2))) + 2$, verifying complementary wire digits $\{w_L^{(s)}, w_R^{(s)}\} = \{0, b - 1\}$ across both wire zones, and checking that deleting one $w_L^{(s)}$ from the left wire zone and one $w_R^{(s)}$ from the right wire zone of $T_b^s(X(3))$ reproduces $T_b^s(X(2))$ identically. Because carry propagation through $(w_L^{(s)} + w_R^{(s)})^k = (b - 1)^k$ is memoryless for all $k \ge 1$ (and single-wire carries damp within $1$ digit per step by Lemma~\ref{lem:damping}), this finite check constitutes an exact inductive proof for all $k \ge 1$.
-  \item \texttt{verify\_theorems.py} ($\approx 8\text{ s}$): Uses exact integer and rational arithmetic (\texttt{fractions.Fraction}) to verify: (1) Theorem~\ref{thm:det} for $b \le 10, k \ge 2$ and the sharp $k = 1$ law for $b \le 16$; (2) Theorem~\ref{thm:mod} and Corollaries~\ref{cor:nonpal}--\ref{cor:lift} step-by-step across all $34$ two-wire certificates; (3) Theorem~\ref{thm:rigid}(1) across $456$ triples $(p_1, \ovf, m)$ and Theorem~\ref{thm:rigid}(2) ($\Q$-nullity $= 0$, exact base recovery) across all $34$ two-wire certificates; (4) Theorem~\ref{thm:p2collapse} exhaustively across all $2$-digit tile pairs in bases $b = 2, \dots, 16$; and (5) Theorem~\ref{thm:factor} ($\mathcal{R}_u = \mathcal{A}_u \times \mathcal{B}_u$) plus independent verification and center-refutation of both the $p_1 = 11, m = 29$ and $p_1 = 12, m = 53$ Base-10 $\{0, 9\}$ outer shells.
+  \item \texttt{verify\_theorems.py} ($\approx 8\text{ s}$): Uses exact integer and rational arithmetic (\texttt{fractions.Fraction}) to test and verify: (1) Theorem~\ref{thm:det} across $2 \le b \le 10$, $k \in \{2, 3\}$ (within state cap $250{,}000$) and the sharp $k = 1$ law across $2 \le b \le 16$; (2) Theorem~\ref{thm:mod} and Corollaries~\ref{cor:nonpal}--\ref{cor:lift} step-by-step across all $33$ two-wire certificates with $b \ge 3$ (skipping $b = 2$, where $b - 1 = 1$ is trivial); (3) Theorem~\ref{thm:rigid}(1) across $456$ triples $(p_1, \ovf, m)$ ($1 \le p_1 \le 5$, $1 \le m \le 8$) and Theorem~\ref{thm:rigid}(2) ($\Q$-nullity $= 0$, exact base recovery) across all $34$ two-wire certificates; (4) Theorem~\ref{thm:p2collapse} across all $2$-digit tile pairs in bases $2 \le b \le 16$; and (5) Theorem~\ref{thm:factor} ($\mathcal{R}_u = \mathcal{A}_u \times \mathcal{B}_u$) on finite test cases, outer closure of both the $p_1 = 11, m = 29$ and $p_1 = 12, m = 53$ Base-10 $\{0, 9\}$ outer shells, and $11$-rotation center impossibility for $p_1 = 11$ (the $p_1 = 12, p_2 = 24$ center refutation is recorded by the C++ sweep in \texttt{results/\allowbreak base10\_\allowbreak factored\_\allowbreak p2\_12.log}).
 \end{itemize}
 
-For self-contained reference, we record the explicit colon-delimited base-$b$ tuples $(P_0, w_L, C_0, w_R, S_0)$ for the recovered Base-20 certificate and the four compact post-1996 bases ($b \in \{50, 77, 98, 146\}$); the multi-thousand-digit certificates for $1010 \le b \le 56762$ are provided in machine-readable form in \texttt{verify\_\allowbreak certificates.py} and \texttt{data/\allowbreak certificates\_\allowbreak extended.json}.
+For self-contained reference, we record the explicit colon-delimited base-$b$ tuples $(P_0, w_L, C_0, w_R, S_0)$ for the $211$-digit Base-20 example and four compact two-wire certificates ($b \in \{50, 77, 98, 146\}$); the multi-thousand-digit certificates for $1010 \le b \le 56762$ are provided in machine-readable form in \texttt{verify\_\allowbreak certificates.py} and \texttt{data/\allowbreak certificates\_\allowbreak extended.json}.
 
-\noindent\textbf{Base 20 (Seal 1996~\cite{Seal1996}, explicit $211$-digit certificate recovered and proved unique across all $11{,}495$ canonical $\{0,19\}$ signatures for $2 \le p_1 \le 8$ ($0$ solutions for $p_1 \le 7$); $p = 8, \Delta = 1, m = 91, \ell_0 = 27$, $w_L = 0, w_R = 19$):}
+\noindent\textbf{Base 20 (Explicit $211$-digit example; Seal reported existence in 1996~\cite{Seal1996}, see also~\cite{Kusayama2026Nov,Liu2026}; $p = 8, \Delta = 1, m = 91, \ell_0 = 27$, $w_L = 0, w_R = 19$):}
 \begin{flushleft}\ttfamily\scriptsize
 P0 = 11:18:1:15:0:3:5:8:15:19:11:6:18:14:10:14:6:2:9:9:2:9:6:3:7:7:10:3:8:11: \\
 \hspace*{2.4em}8:7:14:11:14:10:3:13:11:3:2:13:2:19:6:2:0:17:5:1:17:4:0:13:5:5:10:17:11:18: \\
@@ -816,7 +816,7 @@ S0 = 19:4:9:9:18:2:14:10:16:13:5:9:12:9:4:13:3:9:4:13:0:9:6:1:13:12:16:12:10: \\
 \hspace*{2.4em}8:8:11:7:3:10:7:7:2:7:10:1:9:10:1:5:14:10:14:19:6:11:0:16:8:5:2:19:14:2:18:10
 \end{flushleft}
 
-\medskip\noindent\textbf{Base 77 (New; $p = 6, \Delta = 1, m = 5, \ell_0 = 51$, $w_L = 0, w_R = 76$, $63$-digit $k=1$ seed):}
+\medskip\noindent\textbf{Base 77 (Known $\cdot$ Kusayama 2026~\cite{Kusayama2026Nov}; $p = 6, \Delta = 1, m = 5, \ell_0 = 51$, $w_L = 0, w_R = 76$, $63$-digit $k=1$ seed):}
 \begin{flushleft}\ttfamily\scriptsize
 P0 = 51:60:47:38:0 \\
 C0 = 29:16:11:71:41:72:28:36:31:28:53:73:14:37:28:62:0:56:72:0:17:70:9:75:22: \\
@@ -824,7 +824,7 @@ C0 = 29:16:11:71:41:72:28:36:31:28:53:73:14:37:28:62:0:56:72:0:17:70:9:75:22: \\
 S0 = 76:38:48:59:50
 \end{flushleft}
 
-\noindent\textbf{Base 50 (Independent~\cite{Mizopl2026}; $p = 4, \Delta = 1, m = 37, \ell_0 = 8$, $w_L = 0, w_R = 49$, $84$-digit $k=1$ seed):}
+\noindent\textbf{Base 50 (Known $\cdot$ \texttt{mizopl} 2026~\cite{Mizopl2026}; $p = 4, \Delta = 1, m = 37, \ell_0 = 8$, $w_L = 0, w_R = 49$, $84$-digit $k=1$ seed):}
 \begin{flushleft}\ttfamily\scriptsize
 P0 = 49:2:44:11:26:45:10:28:41:18:14:21:7:33:31:36:26:46:8:32:33:32:34:30:38: \\
 \hspace*{2.4em}24:2:43:13:24:1:45:9:30:37:25:0 \\
@@ -833,7 +833,7 @@ S0 = 49:24:37:31:9:45:2:24:12:43:3:23:37:30:34:32:33:33:8:45:26:36:31:34:8: \\
 \hspace*{2.4em}21:14:17:40:29:10:44:27:11:44:2:48
 \end{flushleft}
 
-\noindent\textbf{Base 98 (Independent~\cite{Mizopl2026}; $p = 4, \Delta = 1, m = 37, \ell_0 = 15$, $w_L = 0, w_R = 97$, $91$-digit $k=1$ seed):}
+\noindent\textbf{Base 98 (Known $\cdot$ \texttt{mizopl} 2026~\cite{Mizopl2026}; $p = 4, \Delta = 1, m = 37, \ell_0 = 15$, $w_L = 0, w_R = 97$, $91$-digit $k=1$ seed):}
 \begin{flushleft}\ttfamily\scriptsize
 P0 = 97:2:92:11:74:47:4:87:21:54:85:26:46:5:85:25:48:1:93:9:78:39:20:55:83: \\
 \hspace*{2.4em}30:38:21:53:87:22:52:89:18:60:73:49 \\
@@ -842,7 +842,7 @@ S0 = 48:73:61:18:88:53:22:86:54:22:38:29:82:56:21:38:78:9:93:2:48:24:85:6:46: \\
 \hspace*{2.4em}25:84:55:21:87:5:46:74:11:92:2:96
 \end{flushleft}
 
-\noindent\textbf{Base 146 (Independent~\cite{Mizopl2026}; $p = 4, \Delta = 1, m = 80, \ell_0 = 6$, $w_L = 145, w_R = 0$, $168$-digit $k=1$ seed):}
+\noindent\textbf{Base 146 (Known $\cdot$ \texttt{mizopl} 2026~\cite{Mizopl2026}; $p = 4, \Delta = 1, m = 80, \ell_0 = 6$, $w_L = 145, w_R = 0$, $168$-digit $k=1$ seed):}
 \begin{flushleft}\ttfamily\scriptsize
 P0 = 1:143:5:134:23:98:93:104:82:126:40:66:13:117:57:32:79:131:30:84:121:50:46: \\
 \hspace*{2.4em}53:39:67:11:121:49:48:49:47:51:43:59:27:89:111:70:6:131:29:86:117:58:30:83: \\
@@ -879,14 +879,23 @@ T.~B.~Hughes, \emph{Two infinite families of base-6 Lychrel numbers: carry proof
 \bibitem{Hughes2026Base10}
 T.~B.~Hughes, \emph{Carry-transducer no-go theorems for base-10 multi-run Lychrel templates}, Math Discoveries / Palomar \texttt{PALOMAR-2026-12-09-000052} (December 2026), \url{https://mathdiscoveries.org/results/lychrel-base10-4run}.
 
-\bibitem{Kusayama2026}
-Y.~Kusayama, \emph{Self-similar reverse-and-add cycles and a base-9 Lychrel family}, GitHub repository \url{https://github.com/dew-web/lychrel-self-similar} (October 2026).
+\bibitem{Kusayama2026Oct}
+Y.~Kusayama, \emph{Self-similar reverse-and-add cycles and a base-9 Lychrel family}, GitHub repository \url{https://github.com/dew-web/lychrel-self-similar} (initial release, October 2026).
+
+\bibitem{Kusayama2026Nov}
+Y.~Kusayama, \emph{Self-similar reverse-and-add cycles and a base-9 Lychrel family} (v2026.11.27 archive, including \href{https://github.com/dew-web/lychrel-self-similar/blob/06ca29595f8d6efd0500efc729487cf0bb093c41/families/base77_period6.txt}{\texttt{families/\allowbreak base77\_\allowbreak period6.txt}} from November 21, 2026 and \href{https://github.com/dew-web/lychrel-self-similar/blob/v2026.11.27/families/base20_period8.txt}{\texttt{families/\allowbreak base20\_\allowbreak period8.txt}}), Zenodo (November 27, 2026), \href{https://doi.org/10.5281/zenodo.24581754}{doi:10.5281/zenodo.24581754}.
 
 \bibitem{Lehmer1938}
 D.~H.~Lehmer, \emph{Sujets d'\'{e}tude No.~74}, Sphinx \textbf{8} (1938), 12--13.
 
+\bibitem{Liu2026}
+I.~Liu, \emph{Carry transducers, Mersenne conservation laws, positive-entropy subshifts, and automated constructive proofs for Lychrel numbers}, Zenodo preprint (December 11, 2026), \href{https://doi.org/10.5281/zenodo.25089638}{doi:10.5281/zenodo.25089638}.
+
 \bibitem{Mizopl2026}
-\texttt{mizopl}, Claude, and Gemini, \emph{Mechanical template-closure proofs of Lychrel numbers in bases $b = 50$, $b = 98$, and $b = 146$ via modular carry-wire seam surgery}, GitHub repository \url{https://github.com/mizopl/lychrel-bases-50-98-146-proof} and Zenodo preprint (October 2026), \href{https://doi.org/10.5281/zenodo.23468033}{doi:10.5281/zenodo.23468033}.
+\texttt{mizopl}, Claude, and Gemini, \emph{Mechanical template-closure proofs of Lychrel numbers in bases $b = 50$, $b = 98$, and $b = 146$ via modular carry-wire seam surgery}, GitHub repository \url{https://github.com/mizopl/lychrel-bases-50-98-146-proof} and Zenodo preprint (October 19, 2026), \href{https://doi.org/10.5281/zenodo.23468033}{doi:10.5281/zenodo.23468033}.
+
+\bibitem{Mizopl2026Nov}
+\texttt{mizopl}, \emph{Lychrel numbers in bases $50$, $98$, and $146$ via carry-transducer closure}, public manuscript and verification script in \texttt{mizopl/\allowbreak lychrel-bases-50-98-146-proof} (November 7, 2026, commit \texttt{8480af6}), \href{https://github.com/mizopl/lychrel-bases-50-98-146-proof/blob/8480af647fb9343f837a68bb813991c2abdc2543/Lychrel_Bases_JIS.tex}{\texttt{Lychrel\_\allowbreak Bases\_\allowbreak JIS.tex}} and \href{https://github.com/mizopl/lychrel-bases-50-98-146-proof/blob/8480af647fb9343f837a68bb813991c2abdc2543/verify_lychrel_jis.py}{\texttt{verify\_\allowbreak lychrel\_\allowbreak jis.py}}.
 
 \bibitem{OEIS_A023108}
 OEIS Foundation Inc., \emph{Sequence A023108: Numbers that apparently never reach a palindrome under ``Reverse and Add'' in base 10}, \url{https://oeis.org/A023108}.
@@ -895,7 +904,7 @@ OEIS Foundation Inc., \emph{Sequence A023108: Numbers that apparently never reac
 OEIS Foundation Inc., \emph{Sequence A060382: Smallest number in base $n$ that apparently never reaches a palindrome under ``Reverse and Add''}, \url{https://oeis.org/A060382}.
 
 \bibitem{Seal1996}
-D.~Seal, \emph{Sporadic non-palindromic reverse-and-add sequences in bases 4, 11, 17, 20, and 26}, Usenet \texttt{rec.puzzles} (January 1996), archived by K.~S.~Brown in \emph{Digit Reversal Sums Leading to Palindromes}, MathPages \texttt{kmath004}, \url{https://www.mathpages.com/home/kmath004.htm}.
+D.~Seal, \emph{Sporadic non-palindromic reverse-and-add sequences in bases 4, 11, 17, 20, and 26}, Usenet \texttt{rec.puzzles} (January 1996), archived at \url{https://www.mathpages.com/home/dseal.htm} and by K.~S.~Brown in \emph{Digit Reversal Sums Leading to Palindromes}, MathPages \texttt{kmath004}, \url{https://www.mathpages.com/home/kmath004.htm}.
 
 \bibitem{Sprague1963}
 R.~Sprague, \emph{Unterhaltsame Mathematik}, Vieweg, Braunschweig, 1961 (English transl., \emph{Recreation in Mathematics}, Blackie \& Son, 1963).
@@ -911,6 +920,15 @@ W.~Van~Landingham, \emph{The 196 Palindrome Quest}, \url{http://www.p196.org/}.
 
 \bibitem{Walker1990}
 J.~Walker, \emph{Three Years of Computing: Final Report on the Palindrome Quest}, Fourmilab (May 1990), \url{https://www.fourmilab.ch/documents/threeyears/threeyears.html}.
+
+\bibitem{Ye2026Methods}
+T.~Ye, \emph{An arithmetic classification of the outer-shell bases} and period-$4$ outer/core solvers, in \texttt{TabNahida/\allowbreak LychrelF} (December 19, 2026, commit \texttt{45c0a7e1}), \href{https://github.com/TabNahida/LychrelF/blob/45c0a7e1795537237495476398fbc65dc23498c8/docs/outer-base-arithmetic.md}{\texttt{docs/\allowbreak outer-base-arithmetic.md}}, \href{https://github.com/TabNahida/LychrelF/blob/45c0a7e1795537237495476398fbc65dc23498c8/scripts/probe_outer_bases.py}{\texttt{scripts/\allowbreak probe\_\allowbreak outer\_\allowbreak bases.py}}, and \href{https://github.com/TabNahida/LychrelF/blob/45c0a7e1795537237495476398fbc65dc23498c8/scripts/search_core_return_bases.py}{\texttt{scripts/\allowbreak search\_\allowbreak core\_\allowbreak return\_\allowbreak bases.py}}.
+
+\bibitem{Ye2026Shell}
+T.~Ye, \emph{Six additional certified shell families} (bases $950, 1010, 1106, 1502, 1538, 1634$), in \texttt{TabNahida/\allowbreak LychrelF} (December 19, 2026), \href{https://github.com/TabNahida/LychrelF/blob/45c0a7e1795537237495476398fbc65dc23498c8/docs/discovered-shell-families.md}{\texttt{docs/\allowbreak discovered-shell-families.md}} (commit \texttt{45c0a7e1}).
+
+\bibitem{Ye2026Base2906}
+T.~Ye, \emph{A certified base-2906 family from variable-base digit constraints}, in \texttt{TabNahida/\allowbreak LychrelF} (December 19, 2026), \href{https://github.com/TabNahida/LychrelF/blob/45c0a7e1795537237495476398fbc65dc23498c8/docs/base2906-smt-family.md}{\texttt{docs/\allowbreak base2906-smt-family.md}} (commit \texttt{45c0a7e1}).
 
 \end{thebibliography}
 
